@@ -710,6 +710,11 @@
     .type-바위 { background: #B8A038; }
     .type-페어리 { background: #EE99AC; }
     .type-에스퍼 { background: #F85888; }
+    .type-얼음 { background: #63B3ED; color: #1A365D; }
+    .type-고스트 { background: #705898; }
+    .type-악 { background: #705848; }
+    .type-강철 { background: #B8B8D0; color: #2D3748; }
+    .type-드래곤 { background: #7038F8; }
 
     .card-footer-btns {
       display: flex;
@@ -2636,10 +2641,13 @@
               <option value="7">7단계: 블루시티 (이슬이)</option>
               <option value="8">8단계: 5·6번 도로 & 지하통로 (노랑시티 우회/갈색시티 가는 길)</option>
               <option value="9">9단계: 갈색시티 & 마티스 체육관 (갈색배지 획득!)</option>
-              <option value="10" selected>10단계: 디그다의 굴 & 11번 도로 (비술 빤짝빤짝 & 마임맨)</option>
+              <option value="10">10단계: 디그다의 굴 & 11번 도로 (비술 빤짝빤짝 & 마임맨)</option>
               <option value="11">11단계: 9·10번 도로 (블루시티 동쪽 도로)</option>
               <option value="12">12단계: 바위터널 (어두운 동굴 돌파 & 괴력몬/데구리)</option>
               <option value="13">13단계: 보라타운 & 포켓몬타워 (고스트/팬텀)</option>
+              <option value="14" selected>14단계: 무지개시티 (민화 체육관 & 로켓단 아지트 & 하늘날기)</option>
+              <option value="15">15단계: 노랑시티 (포켓몬타워 클리어 & 실프주식회사 & 초련)</option>
+              <option value="16">16단계: 16·17번 도로 포켓몬로드 (잠만보 기상 & 날쌩마)</option>
             </select>
             <span class="compact-caught-badge" id="caught-counter-pill">
               🔴 0 / 39 마리
@@ -2684,8 +2692,10 @@
           </div>
           <div class="filter-tags">
             <button class="filter-chip active" style="background:#007AFF; color:white; font-weight:bold;" onclick="setFilter('currentStage', this)">📍 내 진도까지 보기</button>
-            <button class="filter-chip" onclick="setFilter('diglettOnly', this)">⛏️ 디그다굴·11번도로 (신규!)</button>
-            <button class="filter-chip" onclick="setFilter('rockTunnelOnly', this)">🪨 바위터널·보라타운 (다음코스!)</button>
+            <button class="filter-chip" onclick="setFilter('celadonOnly', this)">🌈 무지개시티·아지트 (현재!)</button>
+            <button class="filter-chip" onclick="setFilter('saffronOnly', this)">🏢 노랑시티·포켓몬로드 (다음!)</button>
+            <button class="filter-chip" onclick="setFilter('rockTunnelOnly', this)">🪨 바위터널·보라타운</button>
+            <button class="filter-chip" onclick="setFilter('diglettOnly', this)">⛏️ 디그다굴·11번도로</button>
             <button class="filter-chip" onclick="setFilter('vermilionOnly', this)">⚡ 갈색시티 체육관</button>
             <button class="filter-chip" onclick="setFilter('route56Only', this)">🛣️ 5·6번 도로</button>
             <button class="filter-chip" onclick="setFilter('ceruleanOnly', this)">🌊 블루시티</button>
@@ -2858,33 +2868,33 @@
                 <div class="station-desc"><strong>가디 5마리로 페르시온 탑승 획득! 마티스(전기)를 땅타입으로 완파하고 3번째 갈색배지 획득 완료!</strong></div>
               </div>
 
+              <div class="roadmap-station">
+                <div class="station-badge" style="color:#805AD5;">⛏️ 9. 디그다의 굴 & 2번 도로 (✨빤짝빤짝 습득!)</div>
+                <div class="station-desc">디그다의 굴 통과 ➔ 2번 도로 오박사의 조수에게서 비술 '빤짝빤짝' 습득 & 케이시↔마임맨 교환 완료!</div>
+              </div>
+
+              <div class="roadmap-station">
+                <div class="station-badge" style="color:#DD6B20;">🪨 10. 9·10번 도로 & 바위터널 ➔ 👻 보라타운</div>
+                <div class="station-desc">블루시티 동쪽 풀베기로 진입! 비술 빤짝빤짝으로 바위터널을 밝히며 통과해 '보라타운' 도착 완료!</div>
+              </div>
+
               <!-- ★현재 예서의 모험 위치 강조! -->
               <div class="roadmap-station current-pos">
                 <span class="station-cur-tag">🚩 현재 예서의 모험 위치!</span>
-                <div class="station-badge" style="color:#805AD5;">⛏️ 9. 디그다의 굴 & 2번 도로 (비술 빤짝빤짝!)</div>
-                <div class="station-desc"><strong>디그다의 굴 통과 ➔ 2번 도로 오박사의 조수에게서 어두운 동굴을 비추는 비술 '빤짝빤짝' 습득 & 케이시↔마임맨 교환!</strong></div>
+                <div class="station-badge" style="color:#D53F8C;">🌈 11. 무지개시티 (민화 체육관 & 로켓단 아지트)</div>
+                <div class="station-desc"><strong>웅이에게 '차' 획득, 민화(풀 체육관 4번째 배지), 로켓단 지하 아지트(실프스코프), 비술 '하늘날기' 습득, 백화점 4층 진화의 돌!</strong></div>
               </div>
 
               <!-- ★다음 목적지 강조! -->
               <div class="roadmap-station next-pos">
                 <span class="station-cur-tag" style="background:#38A169;">🚀 다음 목적지!</span>
-                <div class="station-badge" style="color:#DD6B20;">🪨 10. 9·10번 도로 & 바위터널 ➔ 👻 보라타운</div>
-                <div class="station-desc">블루시티 동쪽 풀베기로 진입! 비술 빤짝빤짝으로 칠흑의 바위터널을 밝히고 통과하여 드디어 '보라타운' 입성!</div>
+                <div class="station-badge" style="color:#6B46C1;">👻➔🏢 12. 포켓몬타워 클리어 & 노랑시티</div>
+                <div class="station-desc">실프스코프로 엄마 텅구리 진정 & 포켓몬피리 획득 ➔ 차 건네고 노랑시티 입장, 실프주식회사(라프라스·마스터볼·폴리곤), 격투도장(시라소몬/홍수몬), 초련(에스퍼)!</div>
               </div>
 
               <div class="roadmap-station">
-                <div class="station-badge" style="color:#E53E3E;">🌈 11. 무지개시티</div>
-                <div class="station-desc">거대 백화점, 파트너 비행기술 '둥실둥실풍선', 민화(풀 체육관), 로켓단 지하 아지트.</div>
-              </div>
-
-              <div class="roadmap-station">
-                <div class="station-badge" style="color:#805AD5;">🏢 12. 노랑시티 (정식 입장)</div>
-                <div class="station-desc">차를 건네고 정식 입장! 실프주식회사 탈환, 라프라스 선물, 초련(에스퍼).</div>
-              </div>
-
-              <div class="roadmap-station">
-                <div class="station-badge" style="color:#E53E3E;">🦩 13. 연분홍시티</div>
-                <div class="station-desc">파트너 물기술 '파도가르기', 사파리존 GO파크, 독수 체육관.</div>
+                <div class="station-badge" style="color:#E53E3E;">🦩 13. 16·17번 도로(포켓몬로드) & 연분홍시티</div>
+                <div class="station-desc">포켓몬피리로 잠만보(Lv.34) 깨우기, 날쌩마 탑승, 비술 '파도가르기', GO파크, 독수 체육관.</div>
               </div>
 
               <div class="roadmap-station">
@@ -2899,7 +2909,111 @@
             </div>
           </div>
 
-          <!-- ★5·6번 도로 & 지하통로 특별 이벤트 (현재 예서의 모험!) -->
+          <!-- ★무지개시티 특별 이벤트 (🚩현재 예서의 모험!) -->
+          <div class="event-guide-card" style="border-left-color: #D53F8C; background: linear-gradient(to right, #FFF5F7, #FFF); box-shadow: 0 4px 16px rgba(213, 63, 140, 0.16);">
+            <div class="event-card-header">
+              <div class="event-card-title">
+                <span>🌈 무지개시티 필수 이벤트 5가지: 웅이의 '차' · 민화 체육관 · 로켓단 아지트 · 비술 '하늘날기'!</span>
+              </div>
+              <button class="tts-speaker-btn" style="background:#D53F8C;" onclick="speakCeladonStory()">🔊 무지개시티 이야기 듣기</button>
+            </div>
+
+            <ul class="event-items-list">
+              <li class="event-item-box" style="border: 2px solid #F687B3; background:#FFF5F7;">
+                <div class="event-item-icon">🍵</div>
+                <div class="event-item-content">
+                  <strong>1. ★레츠고 핵심 팁! 백화점 오른쪽 '웅이 아저씨'에게서 '차(Tea)' 받기!</strong>
+                  <p>옛날 게임과 달리 백화점 옥상 자판기에서 음료수를 사도 경비원이 안 비켜줘요! 무지개 백화점 오른쪽(무지개맨션 옆 길)에 서 있는 회색시티 관장 <strong>'웅이'</strong>에게 말을 걸면 회색강정과 함께 노랑시티 게이트를 통과할 수 있는 소중한 <strong>'차(Tea)'</strong>를 공짜로 선물해 줍니다!</p>
+                </div>
+              </li>
+
+              <li class="event-item-box">
+                <div class="event-item-icon">🌺</div>
+                <div class="event-item-content">
+                  <strong>2. 무지개 체육관 관장 '민화(풀 타입)' ➔ 4번째 무지개배지 도전!</strong>
+                  <p>체육관 문 앞에서 '귀여운 포켓몬'을 보여달라고 하는데, 어깨 위 파트너 피카츄(이브이)가 있으면 바로 통과! 체육관에 들어가기 전 <strong>무지개 포켓몬센터 안 조련사 아저씨</strong>에게 피카츄의 비행 전용기 <strong>'둥실둥실폴'</strong>을 배우면 민화의 풀 포켓몬들을 2배로 팡팡 날려버릴 수 있어요! (보상: 무지개배지 & TM53 메가드레인)</p>
+                </div>
+              </li>
+
+              <li class="event-item-box">
+                <div class="event-item-icon">🕵️</div>
+                <div class="event-item-content">
+                  <strong>3. 게임코너 벽 포스터 뒤 스위치 ➔ 로켓단 지하 아지트(B4F) 소탕!</strong>
+                  <p>무지개 게임코너 안쪽 벽 포스터 앞의 로켓단 조무래기를 이기고 포스터를 조사하면 지하로 내려가는 비밀 계단이 열려요! 회전 발판을 지나 B4F에서 보스 <strong>비주기(페르시온 Lv.35 · 뿔카노 Lv.35)</strong>를 물리치면 유령의 정체를 밝히는 <strong>'실프스코프'</strong>를 얻습니다!</p>
+                </div>
+              </li>
+
+              <li class="event-item-box" style="border: 2px solid #63B3ED; background:#EBF8FF;">
+                <div class="event-item-icon">🎈</div>
+                <div class="event-item-content">
+                  <strong>4. ★아지트 클리어 후 게임코너 밖 풍선 기구 아저씨 ➔ 비술 '하늘날기' 습득!</strong>
+                  <p>로켓단 지하 아지트를 해결하고 게임코너 밖으로 나오면 바로 옆에 알록달록 풍선 비행기를 매단 아저씨가 있어요! 말을 걸면 가본 적 있는 어느 마을로든 1초 만에 날아가는 <strong>비술 '하늘날기'</strong>를 배워 보라타운으로 한 번에 날아갈 수 있답니다!</p>
+                </div>
+              </li>
+
+              <li class="event-item-box">
+                <div class="event-item-icon">💎</div>
+                <div class="event-item-content">
+                  <strong>5. 거대 무지개 백화점 4층 ➔ 진화의 돌(물·천둥·불꽃·리프의 돌) 쇼핑!</strong>
+                  <p>4층 매장에서 이브이를 샤미드·쥬피썬더·부스터로 진화시키거나(야생 이브이용, 파트너는 진화 X), 냄새꼬 ➔ 라플레시아, 우츠동 ➔ 우츠보트, 식스테일 ➔ 나인테일, 가디 ➔ 윈디, 슈륙챙이 ➔ 강챙이로 진화시키는 돌을 살 수 있어요!</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ★다음 모험: 보라타운 포켓몬타워 ➔ 노랑시티 ➔ 잠만보 & 포켓몬로드 -->
+          <div class="event-guide-card" style="border-left-color: #6B46C1; background: linear-gradient(to right, #FAF5FF, #FFF); box-shadow: 0 4px 16px rgba(107, 70, 193, 0.16);">
+            <div class="event-card-header">
+              <div class="event-card-title">
+                <span>👻➔🏢 다음 모험: 포켓몬타워 '포켓몬피리' ➔ 노랑시티 실프주식회사·격투도장·초련 & 잠만보 깨우기!</span>
+              </div>
+              <button class="tts-speaker-btn" style="background:#6B46C1;" onclick="speakSaffronStory()">🔊 다음 모험 이야기 듣기</button>
+            </div>
+
+            <ul class="event-items-list">
+              <li class="event-item-box">
+                <div class="event-item-icon">🪈</div>
+                <div class="event-item-content">
+                  <strong>1. 하늘날기로 보라타운 복귀 ➔ 실프스코프로 엄마 '텅구리' 진정 & '포켓몬피리' 획득!</strong>
+                  <p>로켓단 아지트에서 얻은 <strong>'실프스코프'</strong>를 가지고 보라타운 <strong>포켓몬타워</strong>에 오르면 무서운 유령의 정체가 엄마 텅구리였다는 감동적인 진실이 밝혀져요! 꼭대기 로켓단을 물리치고 등나무 할아버지를 구해드리면 보답으로 잠자는 포켓몬을 깨우는 <strong>'포켓몬피리'</strong>를 선물받아요!</p>
+                </div>
+              </li>
+
+              <li class="event-item-box">
+                <div class="event-item-icon">🏢</div>
+                <div class="event-item-content">
+                  <strong>2. 경비 아저씨에게 '차' 건네고 노랑시티 입장 ➔ 실프주식회사 '라프라스 & 마스터볼 & 폴리곤'!</strong>
+                  <p>노랑시티 게이트 경비 아저씨에게 웅이에게 받은 '차'를 주면 4방향 모든 문이 활짝 열립니다! 거대한 실프주식회사 5층에서 '카드키'를 줍고 7층에서 라이벌을 이기면 직원이 <strong>'라프라스(Lv.34)'</strong>를 공짜로 선물해요! 11층에서 비주기를 다시 이기면 사장님이 어떤 포켓몬이든 100% 잡는 <strong>'마스터볼'</strong>을 주고, 사건 해결 후 건물 밖 광장 아저씨가 <strong>'폴리곤'</strong>까지 공짜로 준답니다!</p>
+                </div>
+              </li>
+
+              <li class="event-item-box">
+                <div class="event-item-icon">🥋</div>
+                <div class="event-item-content">
+                  <strong>3. 노랑시티 격투도장 ➔ 사범님을 이기고 '시라소몬' 또는 '홍수몬' 입양!</strong>
+                  <p>노랑 체육관 바로 옆 '격투도장'에서 코치 트레이너(TM23 번개펀치!)와 사범님(강챙이 Lv.34)을 무찌르면, 킥의 달인 <strong>시라소몬</strong>과 펀치의 달인 <strong>홍수몬</strong>(Lv.30) 중 원하는 포켓몬을 한 마리 공짜로 선물해 줘요!</p>
+                </div>
+              </li>
+
+              <li class="event-item-box" style="border: 2px solid #B794F4; background:#FAF5FF;">
+                <div class="event-item-icon">🔮</div>
+                <div class="event-item-content">
+                  <strong>4. 노랑 체육관 관장 초련(에스퍼) 도전! (입장 조건: Lv.45 이상 포켓몬 1마리!)</strong>
+                  <p>실프주식회사를 구한 뒤 노랑 체육관에 도전하려면 파티에 <strong>레벨 45 이상인 포켓몬</strong>이 있어야 들어갈 수 있어요! 초련의 에스퍼 포켓몬(마임맨·야도란·루주라 Lv.43, 후딘 Lv.44)을 이기면 6번째 <strong>골드배지</strong> 획득!</p>
+                </div>
+              </li>
+
+              <li class="event-item-box">
+                <div class="event-item-icon">💤</div>
+                <div class="event-item-content">
+                  <strong>5. 12·16번 도로에서 잠만보(Lv.34) 깨우기 & 포켓몬로드(날쌩마·럭키) ➔ 연분홍시티!</strong>
+                  <p>무지개시티 서쪽 16번 도로(또는 12번 도로)에서 잠든 <strong>잠만보</strong> 앞에서 '포켓몬피리'를 불면 5분 제한 배틀이 시작돼요! 쓰러뜨린 뒤 포획에 성공하고, 17번 도로(포켓몬로드)에서 멋진 <strong>포니타/날쌩마</strong>와 경험치 보물 <strong>럭키</strong>를 잡으며 연분홍시티로 향해 보세요!</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- 5·6번 도로 & 지하통로 특별 이벤트 복습 -->
           <div class="event-guide-card" style="border-left-color: #FF8A00; background: linear-gradient(to right, #FFFBF0, #FFF); box-shadow: 0 4px 16px rgba(255, 138, 0, 0.12);">
             <div class="event-card-header">
               <div class="event-card-title">
@@ -3458,6 +3572,120 @@
                 <div>
                   <strong>⚡ 배틀하고 잡는 유일한 예외: 전설의 포켓몬 & 잠만보!</strong>
                   <p>길을 막고 있는 잠만보나 프리져, 썬더, 파이어 같은 전설의 포켓몬만 5분 시간제한 배틀로 먼저 쓰러뜨린 후 포획 화면으로 넘어간답니다!</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ★신규 전략 1: 14단계 무지개시티 공략 -->
+          <div class="strategy-card" style="border-left: 5px solid #D53F8C; background: linear-gradient(to right, #FFF5F7, #FFF);">
+            <div class="strategy-card-header">
+              <h3>🌈 14단계 무지개시티 완벽 공략: 관장 민화(풀) & 로켓단 지하 아지트(비주기)</h3>
+              <button class="tts-speaker-btn" style="background:#D53F8C;" onclick="speakStrategy('celadon')">🔊 무지개시티 공략 듣기</button>
+            </div>
+            <p>무지개시티에서는 배지(4번째), 실프스코프, 차(Tea), 하늘날기까지 챙겨야 할 보물이 정말 많아요!</p>
+            <ul class="strategy-steps">
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#D53F8C;">1</div>
+                <div>
+                  <strong>무지개 포켓몬센터 조련사 ➔ 피카츄 '둥실둥실폴(비행)' 배우고 민화(풀) 압승!</strong>
+                  <p>관장 민화의 멤버는 <strong>덩쿠리(Lv.33), 우츠동(Lv.33), 라플레시아(Lv.34)</strong>예요! 체육관 입구는 파트너 피카츄/이브이가 있으면 바로 통과되며, 비행 전용기 '둥실둥실폴'이나 리자드/가디/윈디/식스테일의 불꽃, 에스퍼 기술로 2배 대미지를 줘서 쉽게 이기세요! (보상: 무지개배지 & TM53 메가드레인)</p>
+                </div>
+              </li>
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#D53F8C;">2</div>
+                <div>
+                  <strong>백화점 오른쪽 '웅이'에게 '차' 받기 + 백화점 4층 '진화의 돌' 쇼핑!</strong>
+                  <p>노랑시티 문을 열어주는 <strong>'차(Tea)'</strong>는 백화점 오른쪽 무지개맨션 옆에 서 있는 웅이에게 말을 걸어 받아요! 백화점 4층에서는 물·천둥·불꽃·리프의 돌을 살 수 있어 이브이(샤미드·쥬피썬더·부스터)나 라플레시아를 만들 수 있습니다.</p>
+                </div>
+              </li>
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#D53F8C;">3</div>
+                <div>
+                  <strong>게임코너 B4F 비주기(페르시온·뿔카노 Lv.35) 격파 ➔ 실프스코프 & 비술 '하늘날기'!</strong>
+                  <p>로켓단 아지트 맨 아래층 보스 비주기의 <strong>뿔카노(Lv.35)는 물·풀 공격에 무려 4배 약점</strong>이에요! 꼬부기·어니부기·샤미드·이상해풀로 한 방에 제압하고 '실프스코프'를 얻으세요! 밖으로 나와 풍선 아저씨에게 말을 걸면 즉시 이동 비술 <strong>'하늘날기'</strong>까지 배웁니다!</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ★신규 전략 2: 보라타운 포켓몬타워 -->
+          <div class="strategy-card" style="border-left: 5px solid #553C9A; background: linear-gradient(to right, #FAF5FF, #FFF);">
+            <div class="strategy-card-header">
+              <h3>👻 다음 진행 1: 보라타운 '포켓몬타워' 클리어 & '포켓몬피리' 획득</h3>
+              <button class="tts-speaker-btn" style="background:#553C9A;" onclick="speakStrategy('tower')">🔊 포켓몬타워 공략 듣기</button>
+            </div>
+            <p>무지개시티에서 실프스코프를 얻었다면 하늘날기로 바로 보라타운에 날아가세요!</p>
+            <ul class="strategy-steps">
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#553C9A;">1</div>
+                <div>
+                  <strong>실프스코프로 엄마 '텅구리' 유령 진정시키기 & 고오스 상성 주의!</strong>
+                  <p>포켓몬타워의 고오스·고우스트는 유령이라 <strong>노말과 격투 기술이 0배로 아예 안 통해요!</strong> 땅(구멍파기/지진), 에스퍼(염동력/사이코키네시스), 악(깨물어부수기), 고스트(섀도볼) 기술로 상대하세요.</p>
+                </div>
+              </li>
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#553C9A;">2</div>
+                <div>
+                  <strong>꼭대기 로켓단 격파 ➔ 등나무 할아버지에게 '포켓몬피리' 획득!</strong>
+                  <p>꼭대기에서 로사·로이 로켓단을 물리치고 등나무 할아버지를 구출하면 잠자는 잠만보를 깨울 수 있는 <strong>'포켓몬피리'</strong>를 선물로 받아요!</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ★신규 전략 3: 노랑시티 공략 -->
+          <div class="strategy-card" style="border-left: 5px solid #6B46C1; background: linear-gradient(to right, #F3E8FF, #FFF);">
+            <div class="strategy-card-header">
+              <h3>🏢 다음 진행 2: 노랑시티 '실프주식회사 · 격투도장 · 관장 초련(에스퍼)' 공략</h3>
+              <button class="tts-speaker-btn" style="background:#6B46C1;" onclick="speakStrategy('saffron')">🔊 노랑시티 공략 듣기</button>
+            </div>
+            <p>웅이의 '차'를 경비원에게 주고 노랑시티에 입장하면 3마리의 무료 선물 포켓몬과 마스터볼이 기다려요!</p>
+            <ul class="strategy-steps">
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#6B46C1;">1</div>
+                <div>
+                  <strong>실프주식회사 ➔ 무료 '라프라스(Lv.34)' & 비주기 격파 보상 '마스터볼' & 무료 '폴리곤'!</strong>
+                  <p>5층에서 '카드키'를 줍고 7층 라이벌전에서 승리하면 옆 직원이 바다의 에이스 <strong>라프라스(Lv.34)</strong>를 줘요! 11층 비주기(페르시온·뿔카노·니드퀸 Lv.39)를 물·얼음·풀 공격으로 이기면 사장님이 어떤 포켓몬이든 100% 잡는 <strong>'마스터볼'</strong>을 선물하고, 건물 밖 광장 아저씨에게서 <strong>폴리곤(Lv.34)</strong>도 받을 수 있어요!</p>
+                </div>
+              </li>
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#6B46C1;">2</div>
+                <div>
+                  <strong>노랑시티 격투도장 ➔ '시라소몬' 또는 '홍수몬(Lv.30)' 택1 무료 입양!</strong>
+                  <p>사범 코이치의 강챙이(Lv.34)를 비행·에스퍼·전기 기술로 이기면 킥 달인 시라소몬과 3색 펀치 달인 홍수몬 중 원하는 친구를 선물받아요! 도장 안 코치 트레이너에게는 TM23 번개펀치도 챙기세요.</p>
+                </div>
+              </li>
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#6B46C1;">3</div>
+                <div>
+                  <strong>관장 초련(에스퍼) 도전 조건 'Lv.45 이상'! 악·고스트·벌레 기술로 공략!</strong>
+                  <p>초련 체육관에 들어가려면 파티에 <strong>Lv.45 이상 포켓몬</strong>이 꼭 필요해요! 멤버 <strong>마임맨·야도란·루주라(Lv.43), 후딘(Lv.44)</strong>을 상대로 악(깨물어부수기/기습), 고스트(섀도볼), 벌레(메가폰/시저크로스) 기술로 공격하세요! (※ 후딘의 '나이트헤드'는 방어와 상관없이 항상 44 데미지를 주니 체력을 넉넉히 유지하세요!)</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ★신규 전략 4: 잠만보 기상 & 포켓몬로드 -->
+          <div class="strategy-card" style="border-left: 5px solid #DD6B20; background: linear-gradient(to right, #FFFDF5, #FFF);">
+            <div class="strategy-card-header">
+              <h3>💤 다음 진행 3: 포켓몬피리로 잠만보(Lv.34) 깨우기 & 16·17번 도로(포켓몬로드) 꿀팁</h3>
+              <button class="tts-speaker-btn" style="background:#DD6B20;" onclick="speakStrategy('pokemonroad')">🔊 잠만보·포켓몬로드 듣기</button>
+            </div>
+            <p>초련 체육관 레벨(Lv.45)을 올리고 연분홍시티로 내려가는 최고의 사냥터예요!</p>
+            <ul class="strategy-steps">
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#DD6B20;">1</div>
+                <div>
+                  <strong>12번·16번 도로 잠만보(Lv.34) ➔ 5분 제한 배틀 승리 후 포획!</strong>
+                  <p>자고 있는 잠만보 앞에서 포켓몬피리를 쓰면 눈을 뜨고 배틀이 시작돼요! <strong>격투 기술(두번치기·엄청난힘·인파이트)에 2배 약점</strong>을 찌르면 빠르게 쓰러뜨리고 볼을 던져 잡을 수 있어요!</p>
+                </div>
+              </li>
+              <li class="strategy-step-item">
+                <div class="step-num" style="background:#DD6B20;">2</div>
+                <div>
+                  <strong>17번 도로(포켓몬로드) ➔ 탑승 왕 '포니타/날쌩마' & '럭키' 폭풍 레벨업!</strong>
+                  <p>포켓몬로드에서 빠른 불꽃 유니콘 <strong>포니타/날쌩마</strong>와 <strong>두두/두트리오</strong>를 잡아보세요! 또한 풀숲에 드물게 나오는 <strong>럭키</strong>를 향수(프레그런스)와 연속 포획으로 잡으면 엄청난 경험치가 쏟아져서 초련 체육관 입장 조건인 Lv.45를 금방 넘길 수 있답니다!</p>
                 </div>
               </li>
             </ul>
@@ -5431,6 +5659,86 @@
     "tip": "블루시티 이슬이 체육관을 이길 때 이상해씨와 함께 가장 든든한 풀 타입 친구예요!"
   },
   {
+    "id": 44,
+    "num": "#044",
+    "name": "냄새꼬",
+    "enName": "Gloom",
+    "types": [
+      "풀",
+      "독"
+    ],
+    "category": "잡초포켓몬",
+    "height": "0.8m",
+    "weight": "8.6kg",
+    "stage": 14,
+    "location": "뚜벅초 Lv.21 진화, 12-15번 도로 풀숲(피카츄 한정), 무지개 체육관",
+    "story": "입에서 흘러나오는 것은 침이 아니라 진한 꿀이에요! 하지만 냄새가 너무 지독해서 1km 밖에서도 냄새가 난답니다.",
+    "evolution": "뚜벅초 Lv.21 ➔ 냄새꼬 ➔ 리프의 돌 ➔ 라플레시아",
+    "moves": [
+      {
+        "name": "기가드레인",
+        "type": "풀",
+        "desc": "상대의 에너지를 쏙 빨아들여 큰 피해를 주고 내 체력도 절반 회복해요!"
+      },
+      {
+        "name": "수면가루",
+        "type": "풀",
+        "desc": "졸리는 가루를 솔솔 뿌려서 상대를 쿨쿨 잠재워 버려요!"
+      },
+      {
+        "name": "오물폭탄",
+        "type": "독",
+        "desc": "강력한 독 진흙을 던져 풀·페어리 포켓몬을 제압해요!"
+      },
+      {
+        "name": "달빛",
+        "type": "페어리",
+        "desc": "신비로운 달빛을 쬐어 체력을 절반이나 회복하는 치유 기술!"
+      }
+    ],
+    "tip": "무지개시티 백화점 4층에서 '리프의 돌'을 사서 주면 곧바로 화려한 꽃 포켓몬 '라플레시아'로 진화해요!"
+  },
+  {
+    "id": 45,
+    "num": "#045",
+    "name": "라플레시아",
+    "enName": "Vileplume",
+    "types": [
+      "풀",
+      "독"
+    ],
+    "category": "꽃포켓몬",
+    "height": "1.2m",
+    "weight": "18.6kg",
+    "stage": 14,
+    "location": "★무지개 체육관 관장 민화 에이스(Lv.34)! 냄새꼬에게 백화점 '리프의 돌' 사용 시 진화",
+    "story": "세상에서 가장 커다란 꽃잎을 머리 위에 활짝 피웠어요! 걸을 때마다 꽃잎이 흔들리며 알록달록한 독 꽃가루를 날립니다.",
+    "evolution": "뚜벅초 Lv.21 ➔ 냄새꼬 ➔ 리프의 돌 ➔ 라플레시아 (최종)",
+    "moves": [
+      {
+        "name": "메가드레인",
+        "type": "풀",
+        "desc": "★민화가 직접 주는 기술! 상대를 때리면서 내 체력도 함께 채워요!"
+      },
+      {
+        "name": "문포스",
+        "type": "페어리",
+        "desc": "민화의 에이스가 쓰는 깜짝 요정 기술! 달의 힘으로 크게 공격해요!"
+      },
+      {
+        "name": "솔라빔",
+        "type": "풀",
+        "desc": "햇빛을 모았다가 한꺼번에 발사하는 풀 타입 최강 필살기!"
+      },
+      {
+        "name": "오물폭탄",
+        "type": "독",
+        "desc": "강력한 독 폭탄을 날려 상대에게 중독을 일으켜요!"
+      }
+    ],
+    "tip": "민화의 라플레시아는 불꽃·비행·에스퍼·얼음에 2배 약해요! 피카츄 전용기 '둥실둥실폴'이나 리자드/가디/윈디로 상대하세요!"
+  },
+  {
     "id": 47,
     "num": "#047",
     "name": "파라스",
@@ -5744,6 +6052,45 @@
     "tip": "웅이 체육관과 바위 포켓몬을 쓰러뜨릴 때 가장 추천하는 에이스!"
   },
   {
+    "id": 57,
+    "num": "#057",
+    "name": "성원숭",
+    "enName": "Primeape",
+    "types": [
+      "격투"
+    ],
+    "category": "돈스기포켓몬",
+    "height": "1.0m",
+    "weight": "32.0kg",
+    "stage": 15,
+    "location": "망키 Lv.28 진화, 노랑시티 격투도장 트레이너 사용, 23번 도로(피카츄 한정)",
+    "story": "누가 쳐다만 봐도 버럭 화를 내며 쫓아가지만, 사실 아무도 없는 곳에서 잠잘 때만큼은 세상에서 가장 평온한 얼굴을 해요.",
+    "evolution": "망키 Lv.28 ➔ 성원숭 (최종)",
+    "moves": [
+      {
+        "name": "인파이트",
+        "type": "격투",
+        "desc": "맹렬한 주먹과 발차기 난타로 노말·바위·악 포켓몬을 박살 내요!"
+      },
+      {
+        "name": "번개펀치",
+        "type": "전기",
+        "desc": "전기를 두른 주먹으로 비행과 물 포켓몬의 약점을 반격해요!"
+      },
+      {
+        "name": "유턴",
+        "type": "벌레",
+        "desc": "공격한 뒤 재빠르게 다른 동료와 교대! 에스퍼 타입에 2배 효과!"
+      },
+      {
+        "name": "지진",
+        "type": "땅",
+        "desc": "바닥을 세게 내리쳐 독과 전기 포켓몬까지 휩쓰는 기술!"
+      }
+    ],
+    "tip": "노랑시티 격투도장의 단골! 스피드와 공격이 높아 잠만보(Lv.34)를 깨워 잡을 때 2배 약점 공격으로 아주 훌륭해요."
+  },
+  {
     "id": 58,
     "num": "#058",
     "name": "가디",
@@ -5820,6 +6167,124 @@
       }
     ],
     "tip": "필드에서 꺼내면 직접 타고 질주할 수 있어요! 스피드와 공격력이 모두 최상급인 든든한 불꽃 에이스!"
+  },
+  {
+    "id": 60,
+    "num": "#060",
+    "name": "발챙이",
+    "enName": "Poliwag",
+    "types": [
+      "물"
+    ],
+    "category": "올챙이포켓몬",
+    "height": "0.6m",
+    "weight": "12.4kg",
+    "stage": 15,
+    "location": "22·25번 도로 물가 수로, 블루시티 물가(파도타기 후)",
+    "story": "배에 있는 빙글빙글 소용돌이 무늬는 투명한 피부 너머로 내장이 비쳐 보이는 거예요! 아직 다리가 덜 자라 걸을 땐 뒤뚱거립니다.",
+    "evolution": "Lv.25 슈륙챙이 ➔ 물의 돌 ➔ 강챙이",
+    "moves": [
+      {
+        "name": "물대포",
+        "type": "물",
+        "desc": "입에서 깨끗한 물줄기를 쏘아 불꽃과 바위를 씻어내려요!"
+      },
+      {
+        "name": "최면술",
+        "type": "에스퍼",
+        "desc": "배의 소용돌이를 빙글빙글 돌려 상대를 깊은 잠에 빠뜨려요!"
+      },
+      {
+        "name": "거품광선",
+        "type": "물",
+        "desc": "수많은 비눗방울을 날려 상대 스피드를 낮추는 공격!"
+      },
+      {
+        "name": "누르기",
+        "type": "노말",
+        "desc": "폴짝 뛰어 몸으로 누르며 상대를 마비시킬 수도 있어요!"
+      }
+    ],
+    "tip": "레벨 25에 슈륙챙이가 되고, 무지개 백화점에서 산 '물의 돌'을 쓰면 최강 물/격투 전사 '강챙이'가 됩니다!"
+  },
+  {
+    "id": 61,
+    "num": "#061",
+    "name": "슈륙챙이",
+    "enName": "Poliwhirl",
+    "types": [
+      "물"
+    ],
+    "category": "올챙이포켓몬",
+    "height": "1.0m",
+    "weight": "20.0kg",
+    "stage": 15,
+    "location": "발챙이 Lv.25 진화, 노랑시티 격투도장 등장, 22·25번 도로 물가",
+    "story": "튼튼한 두 다리가 생겨서 땅에서도 성큼성큼 걸어요. 촉촉한 피부 덕분에 손에서 물이 뚝뚝 흐르며 적이 잡으려 해도 미끈 빠져나갑니다.",
+    "evolution": "발챙이 Lv.25 ➔ 슈륙챙이 ➔ 물의 돌 ➔ 강챙이",
+    "moves": [
+      {
+        "name": "폭포오르기",
+        "type": "물",
+        "desc": "폭포를 거슬러 오르는 기세로 강타해 상대를 풀죽게 만들어요!"
+      },
+      {
+        "name": "최면술",
+        "type": "에스퍼",
+        "desc": "배의 소용돌이를 보여줘 상대를 잠재우는 특기!"
+      },
+      {
+        "name": "냉동펀치",
+        "type": "얼음",
+        "desc": "얼음 주먹으로 풀과 드래곤 타입 천적을 차갑게 얼려버려요!"
+      },
+      {
+        "name": "안다리걸기",
+        "type": "격투",
+        "desc": "발을 걸어 넘어뜨려 노말과 바위 포켓몬을 제압!"
+      }
+    ],
+    "tip": "백화점 4층 '물의 돌'을 사용하면 바로 노랑시티 격투도장 사범님의 에이스 '강챙이'로 진화해요!"
+  },
+  {
+    "id": 62,
+    "num": "#062",
+    "name": "강챙이",
+    "enName": "Poliwrath",
+    "types": [
+      "물",
+      "격투"
+    ],
+    "category": "올챙이포켓몬",
+    "height": "1.3m",
+    "weight": "54.0kg",
+    "stage": 15,
+    "location": "★노랑시티 격투도장 사범 코이치 에이스(Lv.34)! 슈륙챙이에게 '물의 돌' 사용 시 진화",
+    "story": "태평양 바다도 쉴 새 없이 헤엄쳐 건너는 강철 근육 수영 챔피언이에요! 물속에서 날리는 주먹은 거대한 빙산도 두 동강 낸답니다.",
+    "evolution": "발챙이 Lv.25 ➔ 슈륙챙이 ➔ 물의 돌 ➔ 강챙이 (최종)",
+    "moves": [
+      {
+        "name": "엄청난힘",
+        "type": "격투",
+        "desc": "온몸의 근육을 폭발시켜 잠만보와 비주기 포켓몬들을 일격에 제압!"
+      },
+      {
+        "name": "폭포오르기",
+        "type": "물",
+        "desc": "물과 격투의 조화! 불꽃·바위·땅 타입에게 2배 대미지!"
+      },
+      {
+        "name": "냉동펀치",
+        "type": "얼음",
+        "desc": "약점인 풀과 비행 포켓몬을 역으로 얼려버리는 필승 견제기!"
+      },
+      {
+        "name": "배북",
+        "type": "노말",
+        "desc": "배의 소용돌이를 두드려 공격력을 최고 4배로 폭발시키는 비기!"
+      }
+    ],
+    "tip": "노랑시티 격투도장 사범의 에이스(Lv.34)! 물+격투 타입이라 풀·전기·비행·에스퍼·페어리 기술로 공략해야 쉽게 이길 수 있어요."
   },
   {
     "id": 63,
@@ -6096,6 +6561,86 @@
     "tip": "이브이 버전을 하는 친구라면 24번 도로에서 꼭 잡아야 할 이슬이 체육관의 천적!"
   },
   {
+    "id": 70,
+    "num": "#070",
+    "name": "우츠동",
+    "enName": "Weepinbell",
+    "types": [
+      "풀",
+      "독"
+    ],
+    "category": "파리잡이포켓몬",
+    "height": "1.0m",
+    "weight": "6.4kg",
+    "stage": 14,
+    "location": "★무지개 체육관 관장 민화 멤버(Lv.33)! 모다피 Lv.21 진화, 12-15번 도로(이브이 한정)",
+    "story": "나뭇가지에 꼬리 고리를 걸고 자는 모습이 귀여워요. 잎사귀 칼날로 적을 베고 독액으로 사냥을 한답니다.",
+    "evolution": "모다피 Lv.21 ➔ 우츠동 ➔ 리프의 돌 ➔ 우츠보트",
+    "moves": [
+      {
+        "name": "잎날가르기",
+        "type": "풀",
+        "desc": "날카로운 나뭇잎을 날려 급소에 아주 잘 맞는 공격!"
+      },
+      {
+        "name": "독찌르기",
+        "type": "독",
+        "desc": "독이 묻은 덩굴로 세게 찔러 상대를 중독시켜요!"
+      },
+      {
+        "name": "메가드레인",
+        "type": "풀",
+        "desc": "민화의 우츠동이 사용! 대미지를 주며 체력을 회복해요!"
+      },
+      {
+        "name": "독가루",
+        "type": "독",
+        "desc": "독 가루를 흩뿌려 상대를 천천히 지치게 만들어요!"
+      }
+    ],
+    "tip": "물·바위·땅 포켓몬에겐 무섭지만, 불꽃과 비행·에스퍼 공격을 맞으면 금방 쓰러져요!"
+  },
+  {
+    "id": 71,
+    "num": "#071",
+    "name": "우츠보트",
+    "enName": "Victreebel",
+    "types": [
+      "풀",
+      "독"
+    ],
+    "category": "파리잡이포켓몬",
+    "height": "1.7m",
+    "weight": "15.5kg",
+    "stage": 14,
+    "location": "우츠동에게 무지개 백화점 4층 '리프의 돌' 사용 시 진화!",
+    "story": "꿀처럼 달콤한 향기로 먹이를 유인하는 입을 가졌어요. 머리 위의 커다란 잎사귀를 뚜껑처럼 덮어 사냥감을 잡아요.",
+    "evolution": "모다피 Lv.21 ➔ 우츠동 ➔ 리프의 돌 ➔ 우츠보트 (최종)",
+    "moves": [
+      {
+        "name": "파워휩",
+        "type": "풀",
+        "desc": "두꺼운 덩굴을 채찍처럼 쾅 휘두르는 풀 타입 초강력 물리 기술!"
+      },
+      {
+        "name": "오물폭탄",
+        "type": "독",
+        "desc": "입안의 진한 독액을 발사해 풀·페어리 상대를 단숨에 쓰러뜨려요!"
+      },
+      {
+        "name": "수면가루",
+        "type": "풀",
+        "desc": "상대를 쿨쿨 잠재워서 꼼짝 못하게 만든 뒤 공격해요!"
+      },
+      {
+        "name": "기습",
+        "type": "악",
+        "desc": "공격하려는 상대를 눈치채고 번개처럼 먼저 때리는 기습기!"
+      }
+    ],
+    "tip": "물리 공격과 특수 공격이 둘 다 높아요! 물 타입과 땅 타입이 많이 나오는 후반 모험에서도 아주 든든합니다."
+  },
+  {
     "id": 74,
     "num": "#074",
     "name": "꼬마돌",
@@ -6214,6 +6759,84 @@
       }
     ],
     "tip": "방어력이 130으로 무척 단단해요! 락커트로 스피드를 올린 뒤 지진을 쓰면 무시무시한 탱크가 됩니다."
+  },
+  {
+    "id": 77,
+    "num": "#077",
+    "name": "포니타",
+    "enName": "Ponyta",
+    "types": [
+      "불꽃"
+    ],
+    "category": "불의말포켓몬",
+    "height": "1.0m",
+    "weight": "30.0kg",
+    "stage": 16,
+    "location": "17번 도로(포켓몬로드) 풀숲! 무지개시티 다음 코스 명물",
+    "story": "태어난 지 1시간 만에 뛸 수 있고, 금세 멋진 불꽃 갈기가 활활 타올라요! 단단한 발굽은 다이아몬드보다 10배나 튼튼하답니다.",
+    "evolution": "Lv.40 날쌩마 (최종)",
+    "moves": [
+      {
+        "name": "니트로차지",
+        "type": "불꽃",
+        "desc": "불꽃을 두르고 돌진할 때마다 내 스피드가 계속 빨라져요!"
+      },
+      {
+        "name": "화염바퀴",
+        "type": "불꽃",
+        "desc": "불 수레바퀴처럼 돌진해 상대를 태워버리는 공격!"
+      },
+      {
+        "name": "짓밟기",
+        "type": "노말",
+        "desc": "튼튼한 발굽으로 밟아서 30% 확률로 상대를 움츠리게 해요!"
+      },
+      {
+        "name": "점프킥",
+        "type": "격투",
+        "desc": "하늘 높이 뛰었다가 내려찍는 발차기로 바위와 노말을 반격!"
+      }
+    ],
+    "tip": "17번 도로 포켓몬로드에서 많이 나와요! 레벨 40까지 키우면 등에 타고 엄청 빠르게 달릴 수 있는 불꽃 유니콘 '날쌩마'로 진화해요!"
+  },
+  {
+    "id": 78,
+    "num": "#078",
+    "name": "날쌩마",
+    "enName": "Rapidash",
+    "types": [
+      "불꽃"
+    ],
+    "category": "불의말포켓몬",
+    "height": "1.7m",
+    "weight": "95.0kg",
+    "stage": 16,
+    "location": "17번 도로(포켓몬로드) 풀숲 희귀 출현, 포니타 Lv.40 진화 (★초고속 탑승 포켓몬!)",
+    "story": "시속 240km의 무서운 속도로 들판을 달리는 불꽃 유니콘! 달리는 모습이 너무 빨라 발굽이 땅에 닿지도 않는 것처럼 보입니다.",
+    "evolution": "포니타 Lv.40 ➔ 날쌩마 (최종)",
+    "moves": [
+      {
+        "name": "플레어드라이브",
+        "type": "불꽃",
+        "desc": "온몸에 붉은 불꽃을 휘감고 시속 240km로 돌진하는 최강 필살기!"
+      },
+      {
+        "name": "메가폰",
+        "type": "벌레",
+        "desc": "★초련 에스퍼 체육관 특효! 머리 뿔로 강하게 들이받아 에스퍼에 2배 대미지!"
+      },
+      {
+        "name": "드릴라이너",
+        "type": "땅",
+        "desc": "뿔을 돌려 땅속을 파고드는 기술로 전기와 독·불꽃 상대를 제압!"
+      },
+      {
+        "name": "불대문자",
+        "type": "불꽃",
+        "desc": "커다란 불꽃 글자 大를 뿜어 풀·얼음·벌레를 날려버려요!"
+      }
+    ],
+    "tip": "몬스터볼에서 꺼내면 불꽃 유니콘 등 위에 타고 맵을 최고 속도로 질주할 수 있어요! 벌레 기술 '메가폰'도 배워 초련에게도 강해요!"
   },
   {
     "id": 79,
@@ -6414,6 +7037,86 @@
       }
     ],
     "tip": "대파를 든 파오리는 급소율이 높아 적에게 크리티컬 대미지를 펑펑 터뜨리는 날카로운 공격수예요!"
+  },
+  {
+    "id": 84,
+    "num": "#084",
+    "name": "두두",
+    "enName": "Doduo",
+    "types": [
+      "노말",
+      "비행"
+    ],
+    "category": "쌍둥이새포켓몬",
+    "height": "1.4m",
+    "weight": "39.2kg",
+    "stage": 16,
+    "location": "16·17번 도로(포켓몬로드) 풀숲 다수 출현!",
+    "story": "두 개의 머리가 번갈아 가며 잠을 자고 망을 봐요! 날지는 못하지만 튼튼한 두 다리로 시속 100km로 달릴 수 있는 타조 포켓몬이에요.",
+    "evolution": "Lv.31 두트리오 (최종)",
+    "moves": [
+      {
+        "name": "드릴부리",
+        "type": "비행",
+        "desc": "두 개의 부리로 드릴처럼 빙글빙글 쪼아 풀과 격투 포켓몬을 제압!"
+      },
+      {
+        "name": "전광석화",
+        "type": "노말",
+        "desc": "타조처럼 빠르게 달려 먼저 공격하는 선제기!"
+      },
+      {
+        "name": "연속찌르기",
+        "type": "노말",
+        "desc": "두 부리로 쉴 새 없이 2-5회 연속으로 콕콕 쪼아대요!"
+      },
+      {
+        "name": "난동부리기",
+        "type": "노말",
+        "desc": "2-3턴 동안 멈추지 않고 엄청난 힘으로 마구 공격해요!"
+      }
+    ],
+    "tip": "16·17번 도로에서 아주 잘 잡혀요! 레벨 31이면 머리가 3개인 '두트리오'로 진화합니다."
+  },
+  {
+    "id": 85,
+    "num": "#085",
+    "name": "두트리오",
+    "enName": "Dodrio",
+    "types": [
+      "노말",
+      "비행"
+    ],
+    "category": "세쌍둥이새포켓몬",
+    "height": "1.8m",
+    "weight": "85.2kg",
+    "stage": 16,
+    "location": "16·17번 도로(포켓몬로드) 희귀 출현, 두두 Lv.31 진화 (★고속 탑승 가능!)",
+    "story": "기쁨·슬픔·분노를 나타내는 3개의 머리가 동시에 생각하고 작전을 짜요! 셋이 마음만 맞으면 시속 60km로 끝없이 달립니다.",
+    "evolution": "두두 Lv.31 ➔ 두트리오 (최종)",
+    "moves": [
+      {
+        "name": "드릴부리",
+        "type": "비행",
+        "desc": "세 부리가 합심해 뚫어버리는 강력한 비행 기술!"
+      },
+      {
+        "name": "점프킥",
+        "type": "격투",
+        "desc": "긴 다리로 바위 포켓몬의 약점을 반격해 차버려요!"
+      },
+      {
+        "name": "칼춤",
+        "type": "노말",
+        "desc": "세 머리로 승리의 춤을 추어 공격력을 2배로 끌어올려요!"
+      },
+      {
+        "name": "트라이어택",
+        "type": "노말",
+        "desc": "3개의 머리가 내뿜는 삼색 에너지 광선 공격!"
+      }
+    ],
+    "tip": "공격력(110)과 스피드(110)가 모두 높아 빠르고 시원하게 싸워요! 등에 타면 두두두 하고 아주 경쾌하게 달려줍니다."
   },
   {
     "id": 92,
@@ -6888,6 +7591,320 @@
     "tip": "전용기 '부메랑'은 기합의띠나 옹골참 특성을 뚫고 연속으로 2번 공격하는 엄청난 땅 기술이에요!"
   },
   {
+    "id": 106,
+    "num": "#106",
+    "name": "시라소몬",
+    "enName": "Hitmonlee",
+    "types": [
+      "격투"
+    ],
+    "category": "킥포켓몬",
+    "height": "1.5m",
+    "weight": "49.8kg",
+    "stage": 15,
+    "location": "★노랑시티 격투도장 사범을 이기면 '홍수몬'과 둘 중 1마리 무료 선물(Lv.30)!",
+    "story": "다리가 스프링처럼 쭉쭉 2배로 늘어나서 멀리 떨어진 적도 순식간에 발차기로 날려버려요! '킥의 귀신'으로 불린답니다.",
+    "evolution": "진화 없음 (선택 입양 격투 포켓몬)",
+    "moves": [
+      {
+        "name": "무릎차기",
+        "type": "격투",
+        "desc": "점프해서 무릎으로 쾅 찍어 누르는 초강력 발차기 기술!"
+      },
+      {
+        "name": "메가톤킥",
+        "type": "노말",
+        "desc": "무게가 실린 어마어마한 발차기로 적을 날려버려요!"
+      },
+      {
+        "name": "속이다",
+        "type": "노말",
+        "desc": "나오자마자 선제공격해서 상대를 100% 움츠리게 만들어요!"
+      },
+      {
+        "name": "스톤샤워",
+        "type": "바위",
+        "desc": "하늘에서 바위를 내려 비행과 불꽃 약점을 찔러요!"
+      }
+    ],
+    "tip": "격투도장에서 홍수몬과 둘 중 한 마리를 고를 수 있어요! 시라소몬은 공격력(120)과 스피드가 엄청난 정통 발차기 공격수예요!"
+  },
+  {
+    "id": 107,
+    "num": "#107",
+    "name": "홍수몬",
+    "enName": "Hitmonchan",
+    "types": [
+      "격투"
+    ],
+    "category": "펀치포켓몬",
+    "height": "1.4m",
+    "weight": "50.2kg",
+    "stage": 15,
+    "location": "★노랑시티 격투도장 사범을 이기면 '시라소몬'과 둘 중 1마리 무료 선물(Lv.30)!",
+    "story": "프로 복싱 세계 챔피언의 영혼이 깃든 펀치의 달인이에요! 신칸센 기차보다 빠른 주먹을 날리고 3분 싸운 뒤 잠깐 숨을 고릅니다.",
+    "evolution": "진화 없음 (선택 입양 격투 포켓몬)",
+    "moves": [
+      {
+        "name": "스카이업퍼",
+        "type": "격투",
+        "desc": "하늘을 향해 솟구치는 어퍼컷으로 노말과 바위 상대를 KO!"
+      },
+      {
+        "name": "불꽃펀치",
+        "type": "불꽃",
+        "desc": "이글이글 불타는 주먹으로 풀과 벌레·강철 포켓몬을 제압!"
+      },
+      {
+        "name": "냉동펀치",
+        "type": "얼음",
+        "desc": "차가운 얼음 주먹으로 비행과 드래곤 약점을 때려잡아요!"
+      },
+      {
+        "name": "번개펀치",
+        "type": "전기",
+        "desc": "★격투도장 코치 기술머신! 찌릿한 주먹으로 물과 비행을 때려요!"
+      }
+    ],
+    "tip": "홍수몬은 불꽃·얼음·전기 3색 펀치를 모두 배워서 어떤 상대가 나와도 약점을 찌를 수 있는 만능 복서예요!"
+  },
+  {
+    "id": 109,
+    "num": "#109",
+    "name": "또가스",
+    "enName": "Koffing",
+    "types": [
+      "독"
+    ],
+    "category": "독가스포켓몬",
+    "height": "0.6m",
+    "weight": "1.0kg",
+    "stage": 14,
+    "location": "로켓단 아지트(로이 & 조무래기) 단골 출현, 포켓몬저택(피카츄 한정)",
+    "story": "풍선처럼 가벼운 몸 안에 독가스가 가득 차 있어요. 기분이 나쁘면 구멍에서 가스를 뿜어내지만 가끔 방귀처럼 새기도 해요.",
+    "evolution": "Lv.35 또도가스 (최종)",
+    "moves": [
+      {
+        "name": "오물공격",
+        "type": "독",
+        "desc": "더러운 독 진흙을 던져 상대를 중독시키는 또가스의 기본기!"
+      },
+      {
+        "name": "클리어스모그",
+        "type": "독",
+        "desc": "하얀 독 연기를 뿜어 상대의 올라간 능력치를 전부 원래대로 초기화!"
+      },
+      {
+        "name": "악의파동",
+        "type": "악",
+        "desc": "어두운 기운의 파동을 쏘아 에스퍼와 고스트 상대를 견제해요!"
+      },
+      {
+        "name": "자폭",
+        "type": "노말",
+        "desc": "위급할 때 펑 하고 폭발하며 아주 큰 대미지를 남기는 기술!"
+      }
+    ],
+    "tip": "독 타입은 땅과 에스퍼가 약점이에요! 로켓단 조무래기가 자주 꺼내니 땅 기술이나 에스퍼 기술로 한 방에 넘기세요."
+  },
+  {
+    "id": 110,
+    "num": "#110",
+    "name": "또도가스",
+    "enName": "Weezing",
+    "types": [
+      "독"
+    ],
+    "category": "독가스포켓몬",
+    "height": "1.2m",
+    "weight": "9.5kg",
+    "stage": 14,
+    "location": "또가스 Lv.35 진화, 로켓단 간부(아폴로) 에이스, 포켓몬저택(피카츄)",
+    "story": "쌍둥이처럼 두 개의 몸이 하나로 합쳐졌어요! 한쪽이 부풀면 다른 쪽이 줄어들면서 독가스를 더욱 진하게 섞습니다.",
+    "evolution": "또가스 Lv.35 ➔ 또도가스 (최종)",
+    "moves": [
+      {
+        "name": "오물폭탄",
+        "type": "독",
+        "desc": "두 입에서 뿜는 맹독 폭탄! 풀·페어리 포켓몬의 최대 천적!"
+      },
+      {
+        "name": "화염방사",
+        "type": "불꽃",
+        "desc": "독 포켓몬인데도 뜨거운 불꽃을 뿜어 벌레와 강철 타입을 놀라게 해요!"
+      },
+      {
+        "name": "10만볼트",
+        "type": "전기",
+        "desc": "기술머신으로 배워 물 포켓몬과 새 포켓몬까지 공격할 수 있어요!"
+      },
+      {
+        "name": "도깨비불",
+        "type": "불꽃",
+        "desc": "파란 도깨비불로 상대를 화상 입혀 물리 공격력을 반으로 줄여요!"
+      }
+    ],
+    "tip": "방어력이 무려 120으로 쇠처럼 단단해요! 다만 에스퍼(특수) 공격에는 약하니 초련 체육관 같은 곳은 피하세요."
+  },
+  {
+    "id": 111,
+    "num": "#111",
+    "name": "뿔카노",
+    "enName": "Rhyhorn",
+    "types": [
+      "땅",
+      "바위"
+    ],
+    "category": "뿔포켓몬",
+    "height": "1.0m",
+    "weight": "115.0kg",
+    "stage": 14,
+    "location": "★로켓단 보스 비주기 에이스(아지트 Lv.35, 실프 Lv.39)! 돌산터널 야생 출현 (탑승 가능)",
+    "story": "무쇠보다 단단한 뼈와 갑옷을 가진 돌진 왕이에요! 한 번 달리기 시작하면 왜 달리는지 까먹을 때까지 멈추지 못해요.",
+    "evolution": "Lv.42 코뿌리 (최종)",
+    "moves": [
+      {
+        "name": "드릴라이너",
+        "type": "땅",
+        "desc": "★비주기의 필살기! 이마의 뿔을 드릴처럼 돌려 뚫어버리는 급소 노리기 땅 기술!"
+      },
+      {
+        "name": "메가폰",
+        "type": "벌레",
+        "desc": "거대한 뿔로 세게 들이받는 기술! 풀과 에스퍼 타입을 조심하게 만들어요!"
+      },
+      {
+        "name": "돌진",
+        "type": "노말",
+        "desc": "115kg의 묵직한 몸을 던져 맹렬히 들이받아요!"
+      },
+      {
+        "name": "돌떨구기",
+        "type": "바위",
+        "desc": "하늘에서 커다란 바위를 떨어뜨려 불꽃·비행 포켓몬을 제압!"
+      }
+    ],
+    "tip": "★비주기의 뿔카노는 물💧과 풀🌿 공격을 맞으면 무려 4배 대미지를 입어요! 꼬부기·어니부기·샤미드·이상해풀로 한 방에 끝낼 수 있어요!"
+  },
+  {
+    "id": 112,
+    "num": "#112",
+    "name": "코뿌리",
+    "enName": "Rhydon",
+    "types": [
+      "땅",
+      "바위"
+    ],
+    "category": "드릴포켓몬",
+    "height": "1.9m",
+    "weight": "120.0kg",
+    "stage": 14,
+    "location": "뿔카노 Lv.42 진화, 챔피언로드 출현 (★등에 타는 탑승 포켓몬!)",
+    "story": "두 발로 일어서면서 앞발이 자유로워졌어요! 다이아몬드도 부수는 드릴 뿔과 뜨거운 용암도 버티는 갑옷 피부를 가졌답니다.",
+    "evolution": "뿔카노 Lv.42 ➔ 코뿌리 (최종)",
+    "moves": [
+      {
+        "name": "지진",
+        "type": "땅",
+        "desc": "바닥을 강하게 구르며 적 전체를 흔들어버리는 최강의 땅 기술!"
+      },
+      {
+        "name": "스톤에지",
+        "type": "바위",
+        "desc": "날카로운 바위 창을 찔러 급소 일격을 노리는 바위 최강 기술!"
+      },
+      {
+        "name": "메가폰",
+        "type": "벌레",
+        "desc": "초강력 거대 뿔로 풀과 에스퍼 타입까지 단숨에 무너뜨려요!"
+      },
+      {
+        "name": "뿔드릴",
+        "type": "노말",
+        "desc": "한 번 명중하면 상대가 누구든 무조건 한 방에 쓰러뜨리는 일격필살!"
+      }
+    ],
+    "tip": "몬스터볼에서 꺼내면 듬직한 등 위에 직접 올라타고 다닐 수 있어요! 공격력이 매우 높지만 물과 풀 4배 약점은 조심하세요."
+  },
+  {
+    "id": 113,
+    "num": "#113",
+    "name": "럭키",
+    "enName": "Chansey",
+    "types": [
+      "노말"
+    ],
+    "category": "알포켓몬",
+    "height": "1.1m",
+    "weight": "34.6kg",
+    "stage": 14,
+    "location": "7·8·16·17번 도로 및 블루시티 동굴 등 스페셜 희귀 출현 (★잡으면 경험치 대폭탄!)",
+    "story": "배 주머니에 영양 만점 행복의 알을 품고 다니는 천사 포켓몬이에요. 다친 친구를 보면 아낌없이 알을 나누어 준답니다.",
+    "evolution": "진화 없음 (레츠고 151도감 단독 포켓몬)",
+    "moves": [
+      {
+        "name": "알낳기",
+        "type": "노말",
+        "desc": "알의 영양분으로 자기 체력의 절반을 즉시 회복하는 든든한 회복기!"
+      },
+      {
+        "name": "지구던지기",
+        "type": "격투",
+        "desc": "내 레벨 숫자만큼 정확하게 대미지를 주어 고스트 빼고 모두에게 아픈 기술!"
+      },
+      {
+        "name": "노래하기",
+        "type": "노말",
+        "desc": "자장가를 불러 상대를 쿨쿨 잠들게 만들어요!"
+      },
+      {
+        "name": "빛의장막",
+        "type": "에스퍼",
+        "desc": "특수 공격 피해를 절반으로 줄여주는 마법 장벽!"
+      }
+    ],
+    "tip": "★아빠 & 예서 초특급 레벨업 꿀팁! 7·8번 도로에서 향수(프레그런스)를 뿌리고 럭키를 연속으로 잡으면 경험치가 수천-수만씩 쏟아져 레벨이 폭풍 상승해요!"
+  },
+  {
+    "id": 114,
+    "num": "#114",
+    "name": "덩쿠리",
+    "enName": "Tangela",
+    "types": [
+      "풀"
+    ],
+    "category": "넝쿨포켓몬",
+    "height": "1.0m",
+    "weight": "35.0kg",
+    "stage": 14,
+    "location": "★무지개 체육관 관장 민화 선봉(Lv.33)! 21번 수로 풀숲 야생 출현",
+    "story": "온몸이 파란색 덩굴로 빙글빙글 감싸여 있어 진짜 얼굴은 아무도 본 적이 없어요! 덩굴이 잘려도 다음 날 금세 다시 자란답니다.",
+    "evolution": "진화 없음 (레츠고 151도감 단독 포켓몬)",
+    "moves": [
+      {
+        "name": "메가드레인",
+        "type": "풀",
+        "desc": "민화의 덩쿠리가 쓰는 기술! 풀의 힘으로 공격하고 피를 채워요!"
+      },
+      {
+        "name": "수면가루",
+        "type": "풀",
+        "desc": "솔솔 졸리는 가루를 뿌려 상대를 잠들게 만들어요!"
+      },
+      {
+        "name": "김밥말이",
+        "type": "노말",
+        "desc": "길쭉한 덩굴로 상대를 4-5턴 동안 꽁꽁 묶어서 도망 못 가게 해요!"
+      },
+      {
+        "name": "파워휩",
+        "type": "풀",
+        "desc": "튼튼한 덩굴을 힘껏 내려쳐 물과 땅 포켓몬을 때려요!"
+      }
+    ],
+    "tip": "순수 풀 타입이고 방어력이 높아서 물리 공격으론 잘 안 죽지만, 불꽃·비행·얼음·독 같은 특수 공격엔 아주 약해요!"
+  },
+  {
     "id": 115,
     "num": "#115",
     "name": "캥카",
@@ -7085,6 +8102,85 @@
     "tip": "디그다굴을 지나 2번 도로 민가에서 케이시를 주면 즉시 교환해 줍니다! 에스퍼+페어리 복합 타입이라 약점이 적고 아주 강력해요!"
   },
   {
+    "id": 124,
+    "num": "#124",
+    "name": "루주라",
+    "enName": "Jynx",
+    "types": [
+      "얼음",
+      "에스퍼"
+    ],
+    "category": "인간형태포켓몬",
+    "height": "1.4m",
+    "weight": "40.6kg",
+    "stage": 15,
+    "location": "★노랑 체육관 관장 초련 멤버(Lv.43)! 쌍둥이섬 동굴 야생 출현",
+    "story": "허리를 리드미컬하게 흔들며 춤추듯 걸어요! 들으면 저절로 따라 춤추게 되는 신비하고 묘한 울음소리를 가졌답니다.",
+    "evolution": "진화 없음 (레츠고 151도감 단독 포켓몬)",
+    "moves": [
+      {
+        "name": "사이코키네시스",
+        "type": "에스퍼",
+        "desc": "초련의 루주라가 사용! 강력한 염동력으로 독·격투 타입을 날려요!"
+      },
+      {
+        "name": "냉동펀치",
+        "type": "얼음",
+        "desc": "차가운 손길로 풀·비행·땅·드래곤 포켓몬을 꽁꽁 얼려요!"
+      },
+      {
+        "name": "악마의키스",
+        "type": "노말",
+        "desc": "상대를 재워서 꼼짝 못하게 만드는 루주라만의 전용 수면 기술!"
+      },
+      {
+        "name": "눈보라",
+        "type": "얼음",
+        "desc": "거센 눈폭풍으로 적 전체를 얼어붙게 만드는 최강 얼음기!"
+      }
+    ],
+    "tip": "초련 체육관의 루주라는 얼음+에스퍼라 약점이 많아요! 불꽃·바위·악·고스트·강철·벌레 공격으로 쉽게 이길 수 있습니다."
+  },
+  {
+    "id": 125,
+    "num": "#125",
+    "name": "에레브",
+    "enName": "Electabuzz",
+    "types": [
+      "전기"
+    ],
+    "category": "전기포켓몬",
+    "height": "1.1m",
+    "weight": "30.0kg",
+    "stage": 15,
+    "location": "노랑시티 격투도장 코치트레이너 & 10번 도로 풀숲(레츠고 피카츄 한정 희귀)",
+    "story": "발전소 주변에서 전기를 맛있게 먹고 살아요. 어두운 밤에는 온몸이 푸르스름한 전기 스파크로 반짝반짝 빛난답니다.",
+    "evolution": "진화 없음 (레츠고 151도감 단독 포켓몬)",
+    "moves": [
+      {
+        "name": "10만볼트",
+        "type": "전기",
+        "desc": "강력한 전격으로 물과 비행 포켓몬을 빠르게 기절시켜요!"
+      },
+      {
+        "name": "번개펀치",
+        "type": "전기",
+        "desc": "★격투도장 코치가 주는 기술! 주먹에 번개를 감아 때려요!"
+      },
+      {
+        "name": "깨트리기",
+        "type": "격투",
+        "desc": "상대의 빛의장막과 리플렉터를 부수는 격투 공격!"
+      },
+      {
+        "name": "사이코키네시스",
+        "type": "에스퍼",
+        "desc": "독과 격투 상대를 놀라게 하는 초능력 반격 기술!"
+      }
+    ],
+    "tip": "스피드(105)가 아주 빠르고 공격과 특수공격 모두 뛰어나요! 물/비행 적들을 상대할 때 아주 좋습니다."
+  },
+  {
     "id": 126,
     "num": "#126",
     "name": "마그마",
@@ -7193,6 +8289,46 @@
     "tip": "4번 도로 아저씨에게 500원에 산 잉어킹을 20레벨까지 키웠다면 모험 끝판왕 에이스 등극!"
   },
   {
+    "id": 131,
+    "num": "#131",
+    "name": "라프라스",
+    "enName": "Lapras",
+    "types": [
+      "물",
+      "얼음"
+    ],
+    "category": "탈것포켓몬",
+    "height": "2.5m",
+    "weight": "220.0kg",
+    "stage": 15,
+    "location": "★노랑시티 실프주식회사 7층 직원에게 무료 선물(Lv.34)! 20번 수로 희귀 (물 위 탑승!)",
+    "story": "마음이 아주 착하고 똑똑해서 사람의 말도 이해해요! 등 위에 트레이너를 태우고 넓은 바다 위를 기분 좋게 노래하며 헤엄친답니다.",
+    "evolution": "진화 없음 (최고 인기 바다 탑승 포켓몬)",
+    "moves": [
+      {
+        "name": "냉동빔",
+        "type": "얼음",
+        "desc": "★라프라스의 최고 비기! 풀·비행·땅 그리고 드래곤 망나뇽까지 4배 일격사!"
+      },
+      {
+        "name": "파도타기",
+        "type": "물",
+        "desc": "거대한 파도로 불꽃과 바위, 땅 포켓몬을 모두 쓸어버려요!"
+      },
+      {
+        "name": "누르기",
+        "type": "노말",
+        "desc": "220kg의 몸으로 덮쳐 상대를 마비시키는 묵직한 기술!"
+      },
+      {
+        "name": "절대영도",
+        "type": "얼음",
+        "desc": "맞기만 하면 상대가 누구든 한 방에 얼려 기절시키는 일격필살!"
+      }
+    ],
+    "tip": "실프주식회사 7층에서 라이벌을 이기면 직원이 레벨 34짜리 라프라스를 공짜로 줘요! 나중에 사천왕 목호의 드래곤을 물리칠 특급 영웅이니 꼭 키우세요!"
+  },
+  {
     "id": 133,
     "num": "#133",
     "name": "이브이",
@@ -7230,6 +8366,162 @@
       }
     ],
     "tip": "노말 타입이라 약점이 '격투' 하나뿐이에요! 웅이를 이길 땐 10레벨의 '두번치기'를 쓰세요!"
+  },
+  {
+    "id": 134,
+    "num": "#134",
+    "name": "샤미드",
+    "enName": "Vaporeon",
+    "types": [
+      "물"
+    ],
+    "category": "거품뿜기포켓몬",
+    "height": "1.0m",
+    "weight": "29.0kg",
+    "stage": 14,
+    "location": "이브이(야생 17번 도로 포획 등)에게 무지개 백화점 4층 '물의 돌' 사용 시 진화!",
+    "story": "물 분자와 똑같은 세포를 가져서 물속에 들어가면 투명하게 녹아들어 보이지 않아요! 지느러미가 파르르 떨리면 곧 비가 온다는 신호!",
+    "evolution": "이브이 ➔ 물의 돌 ➔ 샤미드 (최종)",
+    "moves": [
+      {
+        "name": "열탕",
+        "type": "물",
+        "desc": "팔팔 끓는 뜨거운 물을 뿜어 적을 공격하고 30% 확률로 화상까지!"
+      },
+      {
+        "name": "하이드로펌프",
+        "type": "물",
+        "desc": "강력한 물줄기를 대포처럼 쏘아 바위·땅·불꽃 포켓몬을 날려버려요!"
+      },
+      {
+        "name": "냉동빔",
+        "type": "얼음",
+        "desc": "차가운 얼음 광선으로 풀과 드래곤 포켓몬의 약점을 찔러요!"
+      },
+      {
+        "name": "녹기",
+        "type": "독",
+        "desc": "몸을 물처럼 녹여 방어력을 2배나 단단하게 끌어올리는 기술!"
+      }
+    ],
+    "tip": "무지개시티 백화점 4층에서 '물의 돌'을 사서 여분의 이브이에게 쓰면 탄생! 체력이 130으로 엄청 높고 냉동빔까지 배워 최고예요! (파트너 이브이는 진화 안 함)"
+  },
+  {
+    "id": 135,
+    "num": "#135",
+    "name": "쥬피썬더",
+    "enName": "Jolteon",
+    "types": [
+      "전기"
+    ],
+    "category": "번개포켓몬",
+    "height": "0.8m",
+    "weight": "24.5kg",
+    "stage": 14,
+    "location": "이브이에게 무지개 백화점 4층 '천둥의 돌' 사용 시 진화!",
+    "story": "화가 나면 몸의 부드러운 털이 따끔따끔 뾰족한 전기 바늘처럼 바짝 서요! 1만 볼트의 번개를 마구 쏘아댑니다.",
+    "evolution": "이브이 ➔ 천둥의 돌 ➔ 쥬피썬더 (최종)",
+    "moves": [
+      {
+        "name": "10만볼트",
+        "type": "전기",
+        "desc": "찌릿찌릿한 번개로 물과 비행 포켓몬을 1초 만에 KO시키는 필살기!"
+      },
+      {
+        "name": "번개",
+        "type": "전기",
+        "desc": "하늘에서 거대한 벼락을 내려치는 최강 전기 기술!"
+      },
+      {
+        "name": "섀도볼",
+        "type": "고스트",
+        "desc": "그림자 공을 날려 에스퍼와 유령 포켓몬까지 견제해요!"
+      },
+      {
+        "name": "전광석화",
+        "type": "노말",
+        "desc": "누구보다 빠른 스피드로 먼저 돌진해 마무리 일격!"
+      }
+    ],
+    "tip": "관동지방 전체에서도 손꼽히는 초고속 스피드(130)를 자랑해요! 적보다 항상 먼저 번개를 꽂아 넣을 수 있습니다."
+  },
+  {
+    "id": 136,
+    "num": "#136",
+    "name": "부스터",
+    "enName": "Flareon",
+    "types": [
+      "불꽃"
+    ],
+    "category": "불꽃포켓몬",
+    "height": "0.9m",
+    "weight": "25.0kg",
+    "stage": 14,
+    "location": "이브이에게 무지개 백화점 4층 '불꽃의 돌' 사용 시 진화!",
+    "story": "몸속에 이글이글 타오르는 불꽃 주머니를 지녔어요! 폭신폭신한 목도리 털로 뜨거운 체온을 식혀 주며 최고 1,700도의 화염을 뿜어요.",
+    "evolution": "이브이 ➔ 불꽃의 돌 ➔ 부스터 (최종)",
+    "moves": [
+      {
+        "name": "플레어드라이브",
+        "type": "불꽃",
+        "desc": "몸에 거대한 불꽃을 두르고 돌진! 풀 포켓몬을 한 방에 녹여요!"
+      },
+      {
+        "name": "화염방사",
+        "type": "불꽃",
+        "desc": "안정적이고 강력한 화염 줄기로 민화 체육관 포켓몬들을 싹 쓸어버려요!"
+      },
+      {
+        "name": "엄청난힘",
+        "type": "격투",
+        "desc": "온 힘을 다한 격투 공격으로 바위와 노말 포켓몬까지 정면 돌파!"
+      },
+      {
+        "name": "도깨비불",
+        "type": "불꽃",
+        "desc": "상대를 화상 상태로 만들어 물리 공격 힘을 반으로 줄여요!"
+      }
+    ],
+    "tip": "무지개 백화점 4층 '불꽃의 돌'로 진화! 공격력이 무려 130으로 엄청나서 민화의 풀 체육관에서 멋지게 활약해요!"
+  },
+  {
+    "id": 137,
+    "num": "#137",
+    "name": "폴리곤",
+    "enName": "Porygon",
+    "types": [
+      "노말"
+    ],
+    "category": "가상포켓몬",
+    "height": "0.8m",
+    "weight": "36.5kg",
+    "stage": 14,
+    "location": "7번 도로 풀숲 스페셜 희귀 출현, ★노랑시티 실프주식회사 클리어 후 광장 아저씨 무료 선물!",
+    "story": "최첨단 과학 컴퓨터 프로그래밍으로 만들어진 인공 포켓몬이에요! 전자 데이터로 변해서 컴퓨터 사이버 공간 속으로도 들어갈 수 있답니다.",
+    "evolution": "진화 없음 (레츠고 151도감 단독 포켓몬)",
+    "moves": [
+      {
+        "name": "트라이어택",
+        "type": "노말",
+        "desc": "불꽃·얼음·전기 3가지 광선을 한꺼번에 쏘아 마비·화상·얼음 중 하나를 걸어요!"
+      },
+      {
+        "name": "사이코키네시스",
+        "type": "에스퍼",
+        "desc": "컴퓨터 두뇌의 초능력으로 격투와 독 타입 약점을 공격해요!"
+      },
+      {
+        "name": "10만볼트",
+        "type": "전기",
+        "desc": "전기를 뿜어내어 물과 비행 포켓몬에게 2배 피해를 줘요!"
+      },
+      {
+        "name": "HP회복",
+        "type": "노말",
+        "desc": "데이터를 복구해 체력을 즉시 절반 회복해요!"
+      }
+    ],
+    "tip": "7번 도로 풀숲에서 운 좋게 만날 수도 있고, 노랑시티 실프주식회사 사건을 해결하면 포켓몬센터 앞 아저씨가 공짜로 선물해 줘요!"
   },
   {
     "id": 143,
@@ -7316,7 +8608,17 @@
     // 🗺️ 타운맵 & 모험 스토리 음성 가이드
     // ========================================================
     function speakTownmapOverview() {
-      const text = "관동지방 전체 모험 코스 안내입니다! 태초마을을 시작으로 상록숲, 회색시티, 달맞이산을 지나, 현재 우리는 8번째 장소인 활기찬 항구 도시 갈색시티에 도착해 있습니다! 블루시티에서 이슬이를 이기고 파이리와 상트안느호 티켓을 얻은 뒤, 다음 목적지인 갈색시티로 향하게 됩니다!";
+      const text = "관동지방 전체 모험 코스 안내입니다! 태초마을, 상록숲, 회색시티, 블루시티, 갈색시티, 디그다의 굴과 바위터널, 보라타운을 거쳐 현재 우리는 11번째 장소인 화려한 대도시 무지개시티에 도착해 있습니다! 무지개시티에서 웅이에게 차를 받고, 민화 풀 체육관과 로켓단 아지트를 클리어한 뒤 비술 하늘날기를 배우게 됩니다! 그다음에는 보라타운 포켓몬타워에서 포켓몬피리를 얻고 노랑시티로 향합니다!";
+      speakText(text);
+    }
+
+    function speakCeladonStory() {
+      const text = "무지개시티 필수 이벤트 5가지 안내입니다! 첫째, 백화점 오른쪽에 서 있는 웅이 아저씨에게 말을 걸어 노랑시티 입장에 꼭 필요한 차를 선물받으세요! 둘째, 포켓몬센터 안 조련사에게 피카츄의 비행 기술 둥실둥실폴을 배우고, 관장 민화의 풀 포켓몬들을 이겨 4번째 무지개배지를 따세요! 셋째, 게임코너 포스터 뒤 비밀 스위치를 눌러 로켓단 지하 아지트를 소탕하고 비주기에게서 실프스코프를 얻으세요! 넷째, 게임코너 밖 풍선 기구 아저씨에게 비술 하늘날기를 꼭 배우세요! 다섯째, 백화점 4층에서 물의 돌, 천둥의 돌, 불꽃의 돌, 리프의 돌을 살 수 있습니다!";
+      speakText(text);
+    }
+
+    function speakSaffronStory() {
+      const text = "다음 모험 보라타운 포켓몬타워와 노랑시티 안내입니다! 첫째, 하늘날기로 보라타운으로 돌아가 실프스코프로 엄마 텅구리 유령을 진정시키고 등나무 할아버지에게서 포켓몬피리를 받으세요! 둘째, 웅이에게 받은 차를 경비 아저씨에게 건네고 노랑시티로 들어가세요! 셋째, 실프주식회사 7층에서 라프라스를 공짜로 받고, 11층 비주기를 이기면 마스터볼과 광장의 폴리곤을 얻습니다! 넷째, 노랑시티 격투도장에서 사범을 이기고 시라소몬이나 홍수몬 중 한 마리를 입양하세요! 다섯째, 노랑 체육관 관장 초련에게 도전하려면 레벨 45 이상 포켓몬을 꼭 데려가세요! 그리고 포켓몬피리로 잠만보를 깨워 잡은 뒤 포켓몬로드로 출발합니다!";
       speakText(text);
     }
 
@@ -7911,6 +9213,18 @@
       } else if (type === 'bill-house') {
         const text = "25번 도로 끝 이수재의 집 공략입니다! 오두막집에 들어가면 삐삐로 변해버린 연구가 이수재가 말을 걸어요. 컴퓨터를 조작해 이수재를 원래 사람으로 되돌려주면, 다음 목적지 갈색시티에서 탈 수 있는 호화 유람선 상트안느호 승선권을 선물로 받습니다!";
         speakText(text);
+      } else if (type === 'celadon') {
+        const text = "14단계 무지개시티 완벽 공략입니다! 첫째, 포켓몬센터 안 조련사에게 피카츄의 비행 전용기 둥실둥실폴을 배우고, 관장 민화의 덩쿠리, 우츠동, 라플레시아를 불꽃과 비행 기술로 이기세요! 둘째, 백화점 오른쪽 웅이에게 말을 걸어 노랑시티 입장용 차를 꼭 받으세요! 셋째, 게임코너 포스터 뒤 지하 아지트에서 보스 비주기를 이겨 실프스코프를 얻고, 밖 풍선 아저씨에게 비술 하늘날기까지 배우세요!";
+        speakText(text);
+      } else if (type === 'tower') {
+        const text = "보라타운 포켓몬타워 공략입니다! 하늘날기로 보라타운에 가서 실프스코프로 엄마 텅구리 유령을 진정시키고, 꼭대기 로켓단을 물리쳐 등나무 할아버지에게서 포켓몬피리를 받으세요! 고오스와 고우스트는 노말과 격투 공격이 안 통하니 땅, 에스퍼, 악, 고스트 기술로 상대하세요!";
+        speakText(text);
+      } else if (type === 'saffron') {
+        const text = "노랑시티 공략입니다! 경비원에게 차를 건네고 들어가서 실프주식회사 7층 직원에게 라프라스를 공짜로 받고, 11층 비주기를 이겨 마스터볼을 얻으세요! 건물 밖 광장에서 폴리곤도 공짜로 받습니다! 격투도장에서 사범을 이기면 시라소몬 또는 홍수몬을 고를 수 있고, 관장 초련에게 도전하려면 레벨 45 이상 포켓몬을 꼭 데려가야 합니다!";
+        speakText(text);
+      } else if (type === 'pokemonroad') {
+        const text = "잠만보 깨우기와 17번 도로 포켓몬로드 공략입니다! 12번, 16번 도로에서 자는 잠만보 앞에서 포켓몬피리를 불면 5분 제한 배틀이 시작되니 격투 기술로 쓰러뜨려 잡으세요! 17번 도로에서는 등에 탈 수 있는 불꽃 유니콘 포니타와 날쌩마, 그리고 경험치 대폭탄을 주는 희귀 럭키를 잡으며 초련 체육관 대비 레벨업을 쑥쑥 올려보세요!";
+        speakText(text);
       }
     }
 
@@ -7984,20 +9298,20 @@
       if (!data) {
         isNew = true;
         data = {
-          stage: (name === 'yeseo' ? 10 : 8), // 예서는 디그다의 굴 & 11번 도로!
+          stage: (name === 'yeseo' ? 14 : 8), // 예서는 무지개시티!
           caught: (name === 'yeseo' ? [25, 16, 19, 10, 1, 58, 53, 2, 8] : [133, 16, 19, 13, 56]),
           stamps: 0,
           notes: {}
         };
       }
 
-      // 필드 무결성 및 예서 디그다의 굴(10단계) 진도 & 가디/페르시온 획득 자동 반영
+      // 필드 무결성 및 예서 무지개시티(14단계) 진도 & 가디/페르시온 획득 자동 반영
       if (!Array.isArray(data.caught)) data.caught = [];
       if (!data.notes || typeof data.notes !== 'object') data.notes = {};
 
       let modified = isNew;
       if (name === 'yeseo') {
-        if (!data.stage || data.stage < 10) { data.stage = 10; modified = true; } // 예서 최신 진도: 10단계 디그다의 굴 & 11번 도로!
+        if (!data.stage || data.stage < 14) { data.stage = 14; modified = true; } // 예서 최신 진도: 14단계 무지개시티!
         if (!data.caught.includes(58)) { data.caught.push(58); modified = true; } // 가디 5마리 포획 완료!
         if (!data.caught.includes(53)) { data.caught.push(53); modified = true; } // 가디 5마리로 페르시온 교환 획득!
         if (!data.caught.includes(2)) { data.caught.push(2); modified = true; }   // 이상해씨 ➔ 이상해풀 진화 성공!
@@ -8218,11 +9532,14 @@
           10: "디그다의 굴 & 11번 도로",
           11: "9·10번 도로",
           12: "바위터널",
-          13: "보라타운 (포켓몬타워)"
+          13: "보라타운 (포켓몬타워)",
+          14: "무지개시티 (민화 & 로켓단)",
+          15: "노랑시티 (실프 & 초련)",
+          16: "포켓몬로드 (잠만보 & 날쌩마)"
         };
 
         const yStage = document.getElementById('intro-yeseo-stage');
-        if (yStage) yStage.textContent = stageNames[yData.stage] || "디그다의 굴 & 11번 도로";
+        if (yStage) yStage.textContent = stageNames[yData.stage] || "무지개시티 (민화 & 로켓단)";
         const yStamp = document.getElementById('intro-yeseo-stamps');
         if (yStamp) yStamp.textContent = `${yData.stamps}개`;
         const sStage = document.getElementById('intro-seowoo-stage');
@@ -8361,6 +9678,8 @@
       const keyword = document.getElementById('poke-search').value.trim().toLowerCase();
 
       const filtered = POKEMON_DATA.filter(p => {
+        if (currentFilter === 'celadonOnly' && p.stage !== 14) return false;
+        if (currentFilter === 'saffronOnly' && p.stage !== 15 && p.stage !== 16) return false;
         if (currentFilter === 'diglettOnly' && p.stage !== 10 && p.stage !== 11) return false;
         if (currentFilter === 'rockTunnelOnly' && p.stage !== 12 && p.stage !== 13) return false;
         if (currentFilter === 'vermilionOnly' && p.stage !== 9) return false;
@@ -8393,6 +9712,9 @@
         if (stage === 11) return '<span style="background:#319795; color:white; font-size:0.75rem; padding:2px 8px; border-radius:10px; font-weight:bold;">📍 9·10번도로</span>';
         if (stage === 12) return '<span style="background:#7B341E; color:white; font-size:0.75rem; padding:2px 8px; border-radius:10px; font-weight:bold;">📍 바위터널</span>';
         if (stage === 13) return '<span style="background:#553C9A; color:white; font-size:0.75rem; padding:2px 8px; border-radius:10px; font-weight:bold;">📍 보라타운</span>';
+        if (stage === 14) return '<span style="background:#D53F8C; color:white; font-size:0.75rem; padding:2px 8px; border-radius:10px; font-weight:bold;">📍 무지개시티</span>';
+        if (stage === 15) return '<span style="background:#6B46C1; color:white; font-size:0.75rem; padding:2px 8px; border-radius:10px; font-weight:bold;">📍 노랑시티</span>';
+        if (stage === 16) return '<span style="background:#DD6B20; color:white; font-size:0.75rem; padding:2px 8px; border-radius:10px; font-weight:bold;">📍 포켓몬로드</span>';
         return '';
       };
 
@@ -8526,6 +9848,8 @@
         const data = getTrainerData(currentTrainer);
         let isVisibleUnderFilter = true;
 
+        if (currentFilter === 'celadonOnly' && targetPoke.stage !== 14) isVisibleUnderFilter = false;
+        if (currentFilter === 'saffronOnly' && targetPoke.stage !== 15 && targetPoke.stage !== 16) isVisibleUnderFilter = false;
         if (currentFilter === 'diglettOnly' && targetPoke.stage !== 10 && targetPoke.stage !== 11) isVisibleUnderFilter = false;
         if (currentFilter === 'rockTunnelOnly' && targetPoke.stage !== 12 && targetPoke.stage !== 13) isVisibleUnderFilter = false;
         if (currentFilter === 'vermilionOnly' && targetPoke.stage !== 9) isVisibleUnderFilter = false;
@@ -9032,6 +10356,33 @@
         immune: [{ type: "비행", pokes: "구구(하늘을 날아서 안 맞음!)" }],
         defWeak: ["물", "풀", "얼음"],
         story: "땅 기술은 전기를 100% 무효화하고 불꽃과 바위를 뒤흔들어요! 하지만 하늘을 나는 비행 포켓몬에게는 땅 기술이 닿지 않아요!"
+      },
+      "에스퍼": {
+        name: "에스퍼", icon: "🔮", color: "#F85888", textColor: "#FFF",
+        pokes: "후딘, 마임맨, 야도란, 슬리퍼",
+        strong: [{ type: "격투", pokes: "알통몬, 시라소몬" }, { type: "독", pokes: "니드런, 또가스, 아보크" }],
+        weak: [{ type: "에스퍼", pokes: "초련의 에스퍼 포켓몬" }, { type: "강철", pokes: "코일, 레어코일" }],
+        immune: [{ type: "악", pokes: "악 타입 (전혀 안 통함!)" }],
+        defWeak: ["벌레", "고스트", "악"],
+        story: "에스퍼 초능력은 격투와 독 포켓몬을 2배로 날려버려요! 노랑시티 관장 초련과 싸울 땐 벌레, 고스트, 악 기술이 최고의 약점 공략입니다!"
+      },
+      "얼음": {
+        name: "얼음", icon: "❄️", color: "#63B3ED", textColor: "#1A365D",
+        pokes: "라프라스, 루주라",
+        strong: [{ type: "풀", pokes: "라플레시아, 우츠동" }, { type: "땅", pokes: "닥트리오, 뿔카노" }, { type: "비행", pokes: "피죤투, 망나뇽" }, { type: "드래곤", pokes: "미뇽, 망나뇽" }],
+        weak: [{ type: "불꽃", pokes: "리자몽, 날쌩마" }, { type: "물", pokes: "거북왕, 아쿠스타" }, { type: "얼음", pokes: "라프라스" }, { type: "강철", pokes: "코일" }],
+        immune: [],
+        defWeak: ["불꽃", "격투", "바위", "강철"],
+        story: "얼음 기술은 무지개시티 풀 포켓몬과 하늘의 비행·드래곤 포켓몬을 꽁꽁 얼려버려요! 실프주식회사에서 받는 라프라스의 냉동빔은 정말 강력하답니다!"
+      },
+      "고스트": {
+        name: "고스트", icon: "👻", color: "#705898", textColor: "#FFF",
+        pokes: "고오스, 고우스트, 팬텀",
+        strong: [{ type: "에스퍼", pokes: "후딘, 마임맨, 야도란" }, { type: "고스트", pokes: "고오스, 팬텀" }],
+        weak: [{ type: "악", pokes: "악 타입" }],
+        immune: [{ type: "노말", pokes: "잠만보, 럭키, 꼬렛 (유령은 통과!)" }],
+        defWeak: ["고스트", "악"],
+        story: "유령(고스트) 포켓몬은 노말과 격투 공격을 0배로 통과해 전혀 다치지 않아요! 초련의 에스퍼 포켓몬에게 2배 피해를 입히는 비장의 무기입니다!"
       }
     };
 
@@ -9163,7 +10514,7 @@
       const table = document.getElementById('visual-type-table');
       if (!table) return;
 
-      const mainTypes = ["노말", "불꽃", "물", "풀", "전기", "격투", "바위", "땅", "비행", "독", "페어리"];
+      const mainTypes = ["노말", "불꽃", "물", "풀", "전기", "얼음", "격투", "독", "땅", "비행", "에스퍼", "바위", "고스트", "페어리"];
       
       let htmlStr = '<thead><tr><th>공격 ➔ 수비</th>';
       mainTypes.forEach(t => {
