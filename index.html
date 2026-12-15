@@ -2724,6 +2724,7 @@
               <label for="coloring-poke-select" style="font-family:'Jua'; font-size:1.2rem; color:#DD6B20;">🎨 색칠할 포켓몬:</label>
               <select id="coloring-poke-select" class="poke-select" style="border-color:#FF8A00; background:#FFFDF0;" onchange="changeColoringPokemon()"></select>
               <button class="tts-speaker-btn" style="background:#FF8A00;" onclick="speakColoringPokemon()">🔊 포켓몬 이야기 듣기</button>
+              <span id="coloring-save-status" style="font-family:'Jua'; font-size:0.9rem; color:#2F855A; background:#F0FFF4; border:1.5px solid #9AE6B4; padding:4px 10px; border-radius:12px;">💾 자동 저장 켜짐</span>
             </div>
 
             <!-- 원본 컬러 참고용 미니 가이드 박스 -->
@@ -8672,29 +8673,284 @@
     let lastColorX = 0;
     let lastColorY = 0;
 
-    function initColoringSelect() {
+    // 🎨 미술(색칠하기) IndexedDB 영구 자동 저장소 (도감 localStorage 5MB 한도 분리)
+    const ColoringArtDB = (() => {
+      const DB_NAME = 'pokemon_coloring_art_db';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'artworks';
+      const memoryFallback = new Map();
+      let dbPromise = null;
+
+      function openDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve) => {
+          if (!('indexedDB' in window)) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                const store = db.createObjectStore(STORE_NAME, { keyPath: 'key' });
+                store.createIndex('trainer', 'trainer', { unique: false });
+              }
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = () => resolve(null);
+          } catch (err) {
+            resolve(null);
+          }
+        });
+        return dbPromise;
+      }
+
+      function makeKey(trainer, pokeId) {
+        return `${trainer}_${pokeId}`;
+      }
+
+      return {
+        async save(trainer, pokeId, pokeName, dataUrl) {
+          if (!trainer || !pokeId || !dataUrl) return false;
+          const key = makeKey(trainer, pokeId);
+          const record = {
+            key,
+            trainer,
+            pokeId: Number(pokeId),
+            pokeName: pokeName || '',
+            dataUrl,
+            updatedAt: Date.now()
+          };
+          memoryFallback.set(key, record);
+          const db = await openDB();
+          if (!db) return true;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readwrite');
+              tx.objectStore(STORE_NAME).put(record);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (e) {
+              resolve(false);
+            }
+          });
+        },
+
+        async load(trainer, pokeId) {
+          if (!trainer || !pokeId) return null;
+          const key = makeKey(trainer, pokeId);
+          const db = await openDB();
+          if (!db) {
+            const mem = memoryFallback.get(key);
+            return mem ? mem.dataUrl : null;
+          }
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readonly');
+              const req = tx.objectStore(STORE_NAME).get(key);
+              req.onsuccess = () => {
+                const res = req.result;
+                if (res && res.dataUrl) {
+                  resolve(res.dataUrl);
+                } else {
+                  const mem = memoryFallback.get(key);
+                  resolve(mem ? mem.dataUrl : null);
+                }
+              };
+              req.onerror = () => {
+                const mem = memoryFallback.get(key);
+                resolve(mem ? mem.dataUrl : null);
+              };
+            } catch (e) {
+              const mem = memoryFallback.get(key);
+              resolve(mem ? mem.dataUrl : null);
+            }
+          });
+        },
+
+        async remove(trainer, pokeId) {
+          if (!trainer || !pokeId) return false;
+          const key = makeKey(trainer, pokeId);
+          memoryFallback.delete(key);
+          const db = await openDB();
+          if (!db) return true;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readwrite');
+              tx.objectStore(STORE_NAME).delete(key);
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => resolve(false);
+            } catch (e) {
+              resolve(false);
+            }
+          });
+        },
+
+        async listPokeIds(trainer) {
+          const ids = new Set();
+          memoryFallback.forEach((rec) => {
+            if (rec.trainer === trainer) ids.add(Number(rec.pokeId));
+          });
+          const db = await openDB();
+          if (!db) return ids;
+          return new Promise((resolve) => {
+            try {
+              const tx = db.transaction(STORE_NAME, 'readonly');
+              const store = tx.objectStore(STORE_NAME);
+              const req = store.openCursor();
+              req.onsuccess = (e) => {
+                const cursor = e.target.result;
+                if (cursor) {
+                  if (cursor.value && cursor.value.trainer === trainer) {
+                    ids.add(Number(cursor.value.pokeId));
+                  }
+                  cursor.continue();
+                } else {
+                  resolve(ids);
+                }
+              };
+              req.onerror = () => resolve(ids);
+            } catch (e) {
+              resolve(ids);
+            }
+          });
+        }
+      };
+    })();
+
+    let currentColoringPokeId = null;
+    let coloringDirty = false;
+    let coloringSaveTimer = null;
+    let coloringLoadSeq = 0;
+    let savedColoringPokeIds = new Set();
+
+    function updateColoringSaveStatus(msg, isHighlight = false) {
+      const el = document.getElementById('coloring-save-status');
+      if (!el) return;
+      el.textContent = msg;
+      if (isHighlight) {
+        el.style.background = '#FEFCBF';
+        el.style.borderColor = '#F6E05E';
+        el.style.color = '#744210';
+      } else {
+        el.style.background = '#F0FFF4';
+        el.style.borderColor = '#9AE6B4';
+        el.style.color = '#2F855A';
+      }
+    }
+
+    function refreshColoringSelectMarks() {
+      const select = document.getElementById('coloring-poke-select');
+      if (!select) return;
+      Array.from(select.options).forEach((opt) => {
+        const p = POKEMON_DATA.find(x => x.name === opt.value);
+        if (!p) return;
+        opt.textContent = savedColoringPokeIds.has(p.id)
+          ? `🎨 ${p.name} (${p.num})`
+          : `${p.name} (${p.num})`;
+      });
+    }
+
+    function saveCurrentColoringArtwork(immediate = false) {
+      if (coloringSaveTimer) {
+        clearTimeout(coloringSaveTimer);
+        coloringSaveTimer = null;
+      }
+      if (!coloringCanvas || !currentColoringPokeId) return Promise.resolve(false);
+      const targetTrainer = currentTrainer;
+      const targetPokeId = currentColoringPokeId;
+      const p = POKEMON_DATA.find(x => x.id === targetPokeId);
+      const pokeName = p ? p.name : '';
+
+      let dataUrl = '';
+      try {
+        dataUrl = coloringCanvas.toDataURL('image/png');
+      } catch (e) {
+        return Promise.resolve(false);
+      }
+
+      savedColoringPokeIds.add(targetPokeId);
+      coloringDirty = false;
+      refreshColoringSelectMarks();
+      updateColoringSaveStatus('💾 자동 저장됨!');
+
+      return ColoringArtDB.save(targetTrainer, targetPokeId, pokeName, dataUrl);
+    }
+
+    function scheduleColoringAutoSave() {
+      if (coloringSaveTimer) clearTimeout(coloringSaveTimer);
+      coloringSaveTimer = setTimeout(() => {
+        coloringSaveTimer = null;
+        if (coloringDirty) {
+          saveCurrentColoringArtwork(false);
+        }
+      }, 250);
+    }
+
+    async function loadColoringArtworkFor(pokeId) {
+      const seq = ++coloringLoadSeq;
+      const targetTrainer = currentTrainer;
+      const dataUrl = await ColoringArtDB.load(targetTrainer, pokeId);
+      if (seq !== coloringLoadSeq || pokeId !== currentColoringPokeId || targetTrainer !== currentTrainer) {
+        return;
+      }
+      if (!dataUrl || !coloringCanvas || !coloringCtx) {
+        updateColoringSaveStatus('💾 자동 저장 켜짐');
+        return;
+      }
+
+      const img = new Image();
+      img.onload = () => {
+        if (seq !== coloringLoadSeq || pokeId !== currentColoringPokeId || targetTrainer !== currentTrainer) {
+          return;
+        }
+        coloringCtx.save();
+        coloringCtx.globalCompositeOperation = 'source-over';
+        coloringCtx.clearRect(0, 0, coloringCanvas.width, coloringCanvas.height);
+        coloringCtx.drawImage(img, 0, 0, coloringCanvas.width, coloringCanvas.height);
+        coloringCtx.restore();
+        coloringDirty = false;
+        updateColoringSaveStatus('🎨 그려둔 그림을 불러왔어요!', true);
+      };
+      img.src = dataUrl;
+    }
+
+    async function initColoringSelect() {
       const select = document.getElementById('coloring-poke-select');
       if (!select) return;
       const prevVal = select.value;
       select.innerHTML = '';
 
+      savedColoringPokeIds = await ColoringArtDB.listPokeIds(currentTrainer);
+
       POKEMON_DATA.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.name;
-        opt.textContent = `${p.name} (${p.num})`;
+        opt.textContent = savedColoringPokeIds.has(p.id)
+          ? `🎨 ${p.name} (${p.num})`
+          : `${p.name} (${p.num})`;
         select.appendChild(opt);
       });
 
       if (prevVal) select.value = prevVal;
-      changeColoringPokemon();
+      await changeColoringPokemon({ silent: true });
     }
 
-    function changeColoringPokemon() {
+    async function changeColoringPokemon(options = {}) {
       const select = document.getElementById('coloring-poke-select');
       if (!select) return;
       const name = select.value;
       const p = POKEMON_DATA.find(x => x.name === name);
       if (!p) return;
+
+      // 이전 포켓몬 그림에 미저장 변경분이 있으면 먼저 저장
+      if (coloringDirty && currentColoringPokeId && currentColoringPokeId !== p.id) {
+        await saveCurrentColoringArtwork(true);
+      }
+
+      currentColoringPokeId = p.id;
+      coloringDirty = false;
 
       const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png`;
 
@@ -8702,8 +8958,15 @@
       document.getElementById('coloring-sample-img').src = imgUrl;
       document.getElementById('coloring-outline-img').src = imgUrl;
 
-      clearColoringCanvas();
-      speakColoringPokemon();
+      // 저장소는 지우지 않고 화면만 깨끗이 비운 뒤 저장된 그림 복원
+      if (coloringCtx && coloringCanvas) {
+        coloringCtx.clearRect(0, 0, coloringCanvas.width, coloringCanvas.height);
+      }
+      await loadColoringArtworkFor(p.id);
+
+      if (!options || !options.silent) {
+        speakColoringPokemon();
+      }
     }
 
     let coloringCanvasInitialized = false;
@@ -8717,7 +8980,7 @@
       const select = document.getElementById('coloring-poke-select');
       if (select) {
         select.value = pokeName;
-        changeColoringPokemon();
+        changeColoringPokemon({ silent: false });
       }
       setTimeout(resizeColoringCanvas, 40);
       setTimeout(resizeColoringCanvas, 180);
@@ -8753,6 +9016,15 @@
             resizeColoringCanvas();
           }
         });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && coloringDirty) {
+            saveCurrentColoringArtwork(true);
+          }
+        });
+        window.addEventListener('pagehide', () => {
+          if (coloringDirty) saveCurrentColoringArtwork(true);
+        });
       }
     }
 
@@ -8780,7 +9052,9 @@
       coloringCanvas.width = w;
       coloringCanvas.height = h;
 
-      if (tempCanvas) {
+      if (!coloringDirty && currentColoringPokeId && savedColoringPokeIds.has(currentColoringPokeId)) {
+        loadColoringArtworkFor(currentColoringPokeId);
+      } else if (tempCanvas) {
         coloringCtx.drawImage(tempCanvas, 0, 0, w, h);
       }
     }
@@ -8863,6 +9137,7 @@
 
       coloringCtx.beginPath();
       coloringCtx.moveTo(pos.x, pos.y);
+      coloringDirty = true;
     }
 
     function handleColoringPointerMove(e) {
@@ -8878,6 +9153,7 @@
 
       lastColorX = pos.x;
       lastColorY = pos.y;
+      coloringDirty = true;
     }
 
     function handleColoringPointerUp(e) {
@@ -8886,6 +9162,9 @@
         try {
           if (e && e.pointerId) coloringCanvas.releasePointerCapture(e.pointerId);
         } catch (err) {}
+        if (coloringDirty) {
+          scheduleColoringAutoSave();
+        }
       }
     }
 
@@ -8921,14 +9200,33 @@
       el.classList.add('active');
     }
 
-    function clearColoringCanvas() {
+    async function clearColoringCanvas(force = false) {
       playBeep('pop');
+      const hasSaved = currentColoringPokeId && savedColoringPokeIds.has(currentColoringPokeId);
+      if (!force && (coloringDirty || hasSaved)) {
+        const ok = confirm('이 포켓몬의 색칠 그림을 모두 지울까요?');
+        if (!ok) return;
+      }
+      if (coloringSaveTimer) {
+        clearTimeout(coloringSaveTimer);
+        coloringSaveTimer = null;
+      }
       if (coloringCtx && coloringCanvas) {
         coloringCtx.clearRect(0, 0, coloringCanvas.width, coloringCanvas.height);
       }
+      coloringDirty = false;
+      if (currentColoringPokeId) {
+        await ColoringArtDB.remove(currentTrainer, currentColoringPokeId);
+        savedColoringPokeIds.delete(currentColoringPokeId);
+        refreshColoringSelectMarks();
+      }
+      updateColoringSaveStatus('🧹 깨끗이 지웠어요!');
     }
 
     function celebrateColoringStamp() {
+      if (coloringDirty) {
+        saveCurrentColoringArtwork(true);
+      }
       playBeep('stamp');
       const stamp = document.getElementById('coloring-stamp-overlay');
       stamp.classList.add('show');
@@ -9014,6 +9312,86 @@
     // ========================================================
     let currentSpeakingUtterance = null;
     window.__activeTTS = null; // 안드로이드 크롬 GC(가비지 컬렉터) 음소거 방지용 전역 참조
+    window.__cachedSpeechVoices = [];
+    window.__speechSessionId = 0;
+    window.__lastSpeechCancelAt = 0;
+    window.__speechDelayTimer = null;
+
+    function initSpeechVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const synth = window.speechSynthesis;
+      const loadVoices = () => {
+        try {
+          const list = synth.getVoices ? (synth.getVoices() || []) : [];
+          if (list.length > 0) {
+            window.__cachedSpeechVoices = list;
+          }
+        } catch (e) {}
+      };
+      loadVoices();
+      if (!window.__speechVoicesListenerBound && synth.addEventListener) {
+        window.__speechVoicesListenerBound = true;
+        try {
+          synth.addEventListener('voiceschanged', loadVoices);
+        } catch (e) {}
+      }
+    }
+
+    function splitSpeechChunks(text, maxLen = 110) {
+      if (!text || text.length <= maxLen) return text ? [text] : [];
+      const sentences = text.split(/(?<=[.!?])\s+/);
+      const chunks = [];
+      let buf = '';
+      for (const s of sentences) {
+        if (!s) continue;
+        if (s.length > maxLen) {
+          if (buf) {
+            chunks.push(buf.trim());
+            buf = '';
+          }
+          // 쉼표나 공백 기준으로 추가 분할
+          let rest = s;
+          while (rest.length > maxLen) {
+            let cut = rest.lastIndexOf(',', maxLen);
+            if (cut < Math.floor(maxLen * 0.4)) cut = rest.lastIndexOf(' ', maxLen);
+            if (cut < Math.floor(maxLen * 0.4)) cut = maxLen;
+            chunks.push(rest.slice(0, cut + 1).trim());
+            rest = rest.slice(cut + 1).trim();
+          }
+          if (rest) buf = rest;
+        } else if ((buf ? buf + ' ' + s : s).length > maxLen) {
+          if (buf) chunks.push(buf.trim());
+          buf = s;
+        } else {
+          buf = buf ? (buf + ' ' + s) : s;
+        }
+      }
+      if (buf) chunks.push(buf.trim());
+      return chunks.length > 0 ? chunks : [text];
+    }
+
+    function pickBestKoreanVoice() {
+      const ua = navigator.userAgent || '';
+      // 안드로이드에서는 u.voice 임의 지정 시 삼성/구글 TTS 불일치 무음 락 발생 가능 -> 미지정 유지
+      if (/Android/i.test(ua)) return null;
+
+      let voices = window.__cachedSpeechVoices || [];
+      if (voices.length === 0 && 'speechSynthesis' in window && window.speechSynthesis.getVoices) {
+        try {
+          voices = window.speechSynthesis.getVoices() || [];
+          if (voices.length > 0) window.__cachedSpeechVoices = voices;
+        } catch (e) {}
+      }
+      const koVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ko'));
+      if (koVoices.length === 0) return null;
+
+      const priorities = [/sunhi/i, /google/i, /natural/i, /yuna/i, /sora/i, /siri/i];
+      for (const rx of priorities) {
+        const found = koVoices.find(v => rx.test(v.name || ''));
+        if (found) return found;
+      }
+      return koVoices[0];
+    }
 
     function speakText(text) {
       if (!('speechSynthesis' in window)) {
@@ -9021,93 +9399,146 @@
         return;
       }
 
-      const synth = window.speechSynthesis;
-
-      // 1. 모바일 브라우저 일시정지 락 해제
-      try {
-        if (synth.paused) synth.resume();
-        if (synth.speaking) synth.cancel();
-      } catch (e) {}
-
-      // 2. 텍스트 정돈
       const cleanText = (text || '').replace(/[*#~]/g, '').trim();
       if (!cleanText) return;
 
-      // 3. 플로팅 음성 바 UI 활성화
+      const synth = window.speechSynthesis;
+      if (window.__speechDelayTimer) {
+        clearTimeout(window.__speechDelayTimer);
+        window.__speechDelayTimer = null;
+      }
+
+      const sessionId = ++window.__speechSessionId;
+      const chunks = splitSpeechChunks(cleanText, 110);
+      const selectedVoice = pickBestKoreanVoice();
+
       const bar = document.getElementById('global-speech-bar');
       const statusText = document.getElementById('speech-status-text');
       if (statusText) statusText.textContent = "🔊 또박또박 이야기 읽어주는 중...";
       if (bar) bar.classList.add('active');
 
-      // 4. Utterance 객체 생성
-      const u = new SpeechSynthesisUtterance(cleanText);
-      u.lang = 'ko-KR';
-      u.rate = 0.95; // 가장 또렷하고 명확한 낭독 속도
-      u.pitch = 1.0;
-      u.volume = 1.0;
+      let chunkIdx = 0;
 
-      // 5. 모바일/태블릿 감지 (갤럭시탭, 아이패드, 스마트폰 전수 감지)
-      const ua = navigator.userAgent || '';
-      const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(ua) || 
-                             (navigator.maxTouchPoints && navigator.maxTouchPoints > 1);
+      const speakNextChunk = () => {
+        if (sessionId !== window.__speechSessionId) return;
+        if (chunkIdx >= chunks.length) {
+          if (bar) bar.classList.remove('active');
+          currentSpeakingUtterance = null;
+          window.__activeTTS = null;
+          return;
+        }
 
-      // ★핵심: 갤럭시탭 및 아이패드 등 모바일 태블릿에서는 u.voice를 임의 지정하면
-      // 안드로이드 크롬의 삼성TTS/구글TTS 불일치 오류로 무음 영구 락이 발생함!
-      // 오직 u.lang = 'ko-KR'만 주어야 기기 기본 엔진이 100% 무에러로 즉시 발화함!
-      if (!isMobileDevice && synth.getVoices) {
+        const chunkText = chunks[chunkIdx++];
+        const u = new SpeechSynthesisUtterance(chunkText);
+        u.lang = 'ko-KR';
+        u.rate = 0.95;
+        u.pitch = 1.0;
+        u.volume = 1.0;
+        if (selectedVoice) u.voice = selectedVoice;
+
+        u.onstart = () => {
+          if (sessionId === window.__speechSessionId && bar) {
+            bar.classList.add('active');
+          }
+        };
+
+        u.onend = () => {
+          if (sessionId !== window.__speechSessionId) return;
+          speakNextChunk();
+        };
+
+        u.onerror = (e) => {
+          if (sessionId !== window.__speechSessionId) return;
+          const errCode = e && e.error ? e.error : '';
+          if (errCode === 'canceled' || errCode === 'interrupted') {
+            return;
+          }
+          console.warn("Speech error:", e);
+
+          // voice 지정 시 오류가 났다면 기본 엔진으로 1회 자동 재시도
+          if (u.voice) {
+            try {
+              const fallbackU = new SpeechSynthesisUtterance(chunkText);
+              fallbackU.lang = 'ko-KR';
+              fallbackU.rate = 0.95;
+              fallbackU.pitch = 1.0;
+              fallbackU.volume = 1.0;
+              fallbackU.onend = () => {
+                if (sessionId === window.__speechSessionId) speakNextChunk();
+              };
+              fallbackU.onerror = () => {
+                if (sessionId === window.__speechSessionId) {
+                  if (bar) bar.classList.remove('active');
+                  currentSpeakingUtterance = null;
+                  window.__activeTTS = null;
+                }
+              };
+              currentSpeakingUtterance = fallbackU;
+              window.__activeTTS = fallbackU;
+              synth.speak(fallbackU);
+              return;
+            } catch (err) {}
+          }
+
+          if (bar) bar.classList.remove('active');
+          currentSpeakingUtterance = null;
+          window.__activeTTS = null;
+        };
+
+        currentSpeakingUtterance = u;
+        window.__activeTTS = u;
+
         try {
-          const voices = synth.getVoices() || [];
-          const best = voices.find(v => (v.lang && v.lang.includes('KR')) && (/google|natural|sunhi/i.test(v.name)));
-          if (best) u.voice = best;
-        } catch (e) {}
-      }
-
-      u.onstart = () => {
-        if (bar) bar.classList.add('active');
-      };
-
-      u.onend = () => {
-        if (bar) bar.classList.remove('active');
-        currentSpeakingUtterance = null;
-        window.__activeTTS = null;
-      };
-
-      u.onerror = (e) => {
-        console.warn("Speech error:", e);
-        if (bar) bar.classList.remove('active');
-        currentSpeakingUtterance = null;
-        window.__activeTTS = null;
-
-        // 에러 발생 시 voice 객체 없이 순수 기본 엔진으로 즉시 1회 자동 재시도
-        if (u.voice) {
-          try {
-            const fallbackU = new SpeechSynthesisUtterance(cleanText);
-            fallbackU.lang = 'ko-KR';
-            fallbackU.rate = 0.95;
-            fallbackU.volume = 1.0;
-            fallbackU.onend = () => { if (bar) bar.classList.remove('active'); };
-            synth.speak(fallbackU);
-          } catch (err) {}
+          if (synth.paused) synth.resume();
+          synth.speak(u);
+        } catch (err) {
+          console.error("speechSynthesis.speak error:", err);
+          if (bar) bar.classList.remove('active');
         }
       };
 
-      // 6. GC 방지 전역 참조 보존
-      currentSpeakingUtterance = u;
-      window.__activeTTS = u;
-
-      // 7. 안드로이드 크롬 및 iOS 사파리에서 동기 직통 즉시 발화!
+      // 핵심 타이밍 분기: 발화/대기 중일 때만 cancel 후 80ms 대기, 완전 대기 상태면 즉시 동기 호출
+      let isBusy = false;
       try {
-        synth.resume();
-        synth.speak(u);
-      } catch (err) {
-        console.error("speechSynthesis.speak error:", err);
+        isBusy = Boolean(synth.speaking || synth.pending);
+      } catch (e) {}
+
+      if (isBusy) {
+        try {
+          synth.cancel();
+          window.__lastSpeechCancelAt = Date.now();
+        } catch (e) {}
+        window.__speechDelayTimer = setTimeout(() => {
+          window.__speechDelayTimer = null;
+          speakNextChunk();
+        }, 80);
+      } else {
+        const sinceCancel = Date.now() - (window.__lastSpeechCancelAt || 0);
+        if (sinceCancel < 80) {
+          const waitMs = Math.max(60, 80 - sinceCancel);
+          window.__speechDelayTimer = setTimeout(() => {
+            window.__speechDelayTimer = null;
+            speakNextChunk();
+          }, waitMs);
+        } else {
+          speakNextChunk();
+        }
       }
     }
 
     function stopSpeaking() {
+      window.__speechSessionId++;
+      if (window.__speechDelayTimer) {
+        clearTimeout(window.__speechDelayTimer);
+        window.__speechDelayTimer = null;
+      }
       try {
         if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
+          const synth = window.speechSynthesis;
+          if (synth.speaking || synth.pending) {
+            synth.cancel();
+            window.__lastSpeechCancelAt = Date.now();
+          }
         }
       } catch (e) {}
       currentSpeakingUtterance = null;
@@ -9116,17 +9547,12 @@
       if (bar) bar.classList.remove('active');
     }
 
-    // 📱 갤럭시탭·아이패드 전용 첫 터치 오디오 엔진 즉각 언락
+    // 📱 첫 터치 시 오디오 컨텍스트·보이스 목록만 안전하게 준비 (빈 발화로 클릭 TTS 취소 금지)
     function unlockMobileSpeech() {
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.resume();
-          const silentU = new SpeechSynthesisUtterance(' ');
-          silentU.lang = 'ko-KR';
-          silentU.volume = 0.01;
-          window.speechSynthesis.speak(silentU);
-        } catch (e) {}
-      }
+      try {
+        getSharedAudioContext();
+        initSpeechVoices();
+      } catch (e) {}
       document.removeEventListener('touchstart', unlockMobileSpeech);
       document.removeEventListener('pointerdown', unlockMobileSpeech);
       document.removeEventListener('click', unlockMobileSpeech);
@@ -9587,6 +10013,9 @@
     }
 
     function goToHome() {
+      if (typeof coloringDirty !== 'undefined' && coloringDirty) {
+        saveCurrentColoringArtwork(true);
+      }
       playBeep('pop');
       stopSpeaking();
       updateIntroStats();
@@ -9629,6 +10058,9 @@
     }
 
     function switchTab(tabId, el) {
+      if (tabId !== 'coloring' && typeof coloringDirty !== 'undefined' && coloringDirty) {
+        saveCurrentColoringArtwork(true);
+      }
       playBeep('pop');
       stopSpeaking();
 
@@ -10629,10 +11061,24 @@
       `;
     }
 
-    // 효과음 및 콘페티
+    // 효과음 및 콘페티 (싱글톤 AudioContext 재사용으로 iOS 세션 한도 초과 방지)
+    window.__sharedAudioCtx = null;
+    function getSharedAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!window.__sharedAudioCtx || window.__sharedAudioCtx.state === 'closed') {
+        window.__sharedAudioCtx = new AudioCtx();
+      }
+      if (window.__sharedAudioCtx.state === 'suspended') {
+        try { window.__sharedAudioCtx.resume(); } catch (e) {}
+      }
+      return window.__sharedAudioCtx;
+    }
+
     function playBeep(type) {
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const ctx = getSharedAudioContext();
+        if (!ctx) return;
         const now = ctx.currentTime;
         if (type === 'stamp') {
           [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
