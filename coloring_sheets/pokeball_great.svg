@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <rect width="500" height="500" fill="#FFFFFF"/>
+  
+    <g stroke="#111111" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+      <defs>
+        <clipPath id="gbClip">
+          <circle cx="250" cy="250" r="190"/>
+        </clipPath>
+      </defs>
+      <circle cx="250" cy="250" r="190" fill="#FFFFFF"/>
+      <path d="M 60 250 A 190 190 0 0 1 440 250 Z" fill="#FFFFFF"/>
+      <!-- 좌우 빨간 돌출 날개 무늬 -->
+      <g clip-path="url(#gbClip)">
+        <polygon points="80,105 195,180 165,212 52,145" fill="#FFFFFF"/>
+        <polygon points="420,105 305,180 335,212 448,145" fill="#FFFFFF"/>
+      </g>
+      <circle cx="250" cy="250" r="190" fill="none"/>
+      <rect x="60" y="232" width="380" height="36" fill="#FFFFFF"/>
+      <circle cx="250" cy="250" r="56" fill="#FFFFFF"/>
+      <circle cx="250" cy="250" r="38" fill="#FFFFFF"/>
+      <circle cx="250" cy="250" r="22" fill="#FFFFFF" stroke-width="6"/>
+    </g>
+  
+</svg>
