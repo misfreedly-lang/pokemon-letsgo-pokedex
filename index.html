@@ -1996,56 +1996,6 @@
       pointer-events: none;
     }
 
-    .coloring-outline-img.lineart-mode {
-      filter: contrast(135%) opacity(0.95);
-    }
-
-    .special-coloring-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 10px 0 12px;
-      padding: 10px 14px;
-      background: linear-gradient(to right, #FFFDF5, #FAF5FF);
-      border: 2px solid #F6AD55;
-      border-radius: 18px;
-    }
-
-    .special-coloring-title {
-      font-family: 'Jua', sans-serif;
-      font-size: 1rem;
-      color: #C05621;
-      margin-right: 4px;
-      white-space: nowrap;
-    }
-
-    .special-coloring-btn {
-      background: white;
-      border: 2px solid #FBD38D;
-      color: #4A5568;
-      padding: 6px 12px;
-      border-radius: 14px;
-      font-family: 'Jua', sans-serif;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      touch-action: manipulation;
-    }
-
-    .special-coloring-btn:hover {
-      background: #FFF5E6;
-      border-color: #ED8936;
-      transform: translateY(-1px);
-    }
-
-    .special-coloring-btn.active {
-      background: linear-gradient(135deg, #FF8A00, #DD6B20);
-      color: white;
-      border-color: #C05621;
-      box-shadow: 0 3px 8px rgba(221, 107, 32, 0.3);
-    }
-
     #coloring-drawing-canvas {
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -2782,24 +2732,9 @@
               <img id="coloring-sample-img" class="coloring-sample-thumb" src="" alt="원본 컬러 샘플">
               <div style="font-family:'Jua'; font-size:0.95rem; color:#744210;">
                 <div style="font-weight:bold;">👀 완성 예시 그림</div>
-                <div id="coloring-sample-hint" style="font-size:0.8rem; color:#A0AEC0;">이 색깔을 보고 칠해봐요!</div>
+                <div style="font-size:0.8rem; color:#A0AEC0;">이 색깔을 보고 칠해봐요!</div>
               </div>
             </div>
-          </div>
-
-          <!-- ✨ 스페셜 색칠 도안 퀵 선택 바 -->
-          <div class="special-coloring-bar" id="special-coloring-bar">
-            <span class="special-coloring-title">✨ 스페셜 색칠 도안:</span>
-            <button class="special-coloring-btn" data-special="special_dry_bones" onclick="selectSpecialColoring('special_dry_bones')">💀 와르르</button>
-            <button class="special-coloring-btn" data-special="special_bone_yoshi" onclick="selectSpecialColoring('special_bone_yoshi')">🦴 뼈뼈요시</button>
-            <button class="special-coloring-btn" data-special="special_dry_bowser" onclick="selectSpecialColoring('special_dry_bowser')">🔥 좀비쿠파</button>
-            <button class="special-coloring-btn" data-special="special_sandslash" onclick="selectSpecialColoring('special_sandslash')">🦔 고지 (선화)</button>
-            <button class="special-coloring-btn" data-special="special_pokeball_poke" onclick="selectSpecialColoring('special_pokeball_poke')">🔴 몬스터볼</button>
-            <button class="special-coloring-btn" data-special="special_pokeball_great" onclick="selectSpecialColoring('special_pokeball_great')">🔵 슈퍼볼</button>
-            <button class="special-coloring-btn" data-special="special_pokeball_ultra" onclick="selectSpecialColoring('special_pokeball_ultra')">🟡 하이퍼볼</button>
-            <button class="special-coloring-btn" data-special="special_pokeball_master" onclick="selectSpecialColoring('special_pokeball_master')">🟣 마스터볼</button>
-            <button class="special-coloring-btn" data-special="special_pokeball_premier" onclick="selectSpecialColoring('special_pokeball_premier')">⚪ 프리미어볼</button>
-            <button class="special-coloring-btn" data-special="special_pokeball_all5" onclick="selectSpecialColoring('special_pokeball_all5')">🎁 포켓볼 5종 모음</button>
           </div>
 
           <!-- 아이패드 맞춤형 색칠 캔버스 -->
@@ -8884,160 +8819,6 @@
       };
     })();
 
-    const SPECIAL_COLORING_SHEETS = [
-      {
-        id: 9001,
-        value: 'special_dry_bones',
-        name: '와르르',
-        label: '💀 와르르 (해골 거북이)',
-        category: '해골 거북이 캐릭터',
-        outlineUrl: 'coloring_sheets/dry_bones.png',
-        sampleUrl: 'coloring_sheets/dry_bones.png',
-        sampleHint: '내가 원하는 색으로 멋지게 칠해봐요!',
-        ttsText: '와르르! 귀여운 해골 거북이 와르르예요! 멋진 색깔로 칠해보세요!',
-        returnPokeName: null
-      },
-      {
-        id: 9002,
-        value: 'special_bone_yoshi',
-        name: '뼈뼈요시',
-        label: '🦴 뼈뼈요시 (해골 공룡)',
-        category: '해골 공룡 캐릭터',
-        outlineUrl: 'coloring_sheets/bone_yoshi.png',
-        sampleUrl: 'coloring_sheets/bone_yoshi.png',
-        sampleHint: '내가 원하는 색으로 멋지게 칠해봐요!',
-        ttsText: '뼈뼈요시! 장난꾸러기 해골 공룡 뼈뼈요시예요! 알록달록 칠해보세요!',
-        returnPokeName: null
-      },
-      {
-        id: 9003,
-        value: 'special_dry_bowser',
-        name: '좀비쿠파',
-        label: '🔥 좀비쿠파 (해골 대마왕)',
-        category: '해골 대마왕 캐릭터',
-        outlineUrl: 'coloring_sheets/dry_bowser.png',
-        sampleUrl: 'coloring_sheets/dry_bowser.png',
-        sampleHint: '내가 원하는 색으로 멋지게 칠해봐요!',
-        ttsText: '좀비쿠파! 뿔 달린 멋진 해골 대마왕 좀비쿠파예요! 강렬하게 색칠해봐요!',
-        returnPokeName: null
-      },
-      {
-        id: 9004,
-        value: 'special_sandslash',
-        name: '고지',
-        label: '🦔 고지 (선화)',
-        category: '쥐포켓몬 (선화 도안)',
-        outlineUrl: 'coloring_sheets/sandslash_lineart.png',
-        sampleUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/28.png',
-        sampleHint: '노란색과 갈색 가시를 보고 칠해봐요!',
-        ttsText: '고지! 뾰족뾰족 멋진 가시와 발톱을 가진 땅 타입 포켓몬 고지예요!',
-        returnPokeName: '고지'
-      },
-      {
-        id: 9005,
-        value: 'special_pokeball_poke',
-        name: '몬스터볼',
-        label: '🔴 몬스터볼',
-        category: '기본 포획 볼',
-        outlineUrl: 'coloring_sheets/pokeball_poke.svg',
-        sampleUrl: 'coloring_sheets/pokeball_poke_color.svg',
-        sampleHint: '위쪽은 빨간색, 아래는 하얀색!',
-        ttsText: '몬스터볼! 야생 포켓몬을 잡을 때 던지는 빨간색과 하얀색 몬스터볼이에요!',
-        returnPokeName: null
-      },
-      {
-        id: 9006,
-        value: 'special_pokeball_great',
-        name: '슈퍼볼',
-        label: '🔵 슈퍼볼',
-        category: '잡기 쉬운 파란 볼',
-        outlineUrl: 'coloring_sheets/pokeball_great.svg',
-        sampleUrl: 'coloring_sheets/pokeball_great_color.svg',
-        sampleHint: '파란색에 빨간 날개 무늬 2개!',
-        ttsText: '슈퍼볼! 몬스터볼보다 포켓몬이 더 잘 잡히는 멋진 파란색 슈퍼볼이에요!',
-        returnPokeName: null
-      },
-      {
-        id: 9007,
-        value: 'special_pokeball_ultra',
-        name: '하이퍼볼',
-        label: '🟡 하이퍼볼',
-        category: '강력한 황금 H띠 볼',
-        outlineUrl: 'coloring_sheets/pokeball_ultra.svg',
-        sampleUrl: 'coloring_sheets/pokeball_ultra_color.svg',
-        sampleHint: '검은색 바탕에 노란색 띠!',
-        ttsText: '하이퍼볼! 아주 강한 포켓몬도 척척 잡아내는 검은색과 노란색 하이퍼볼이에요!',
-        returnPokeName: null
-      },
-      {
-        id: 9008,
-        value: 'special_pokeball_master',
-        name: '마스터볼',
-        label: '🟣 마스터볼',
-        category: '무조건 잡는 전설의 볼',
-        outlineUrl: 'coloring_sheets/pokeball_master.svg',
-        sampleUrl: 'coloring_sheets/pokeball_master_color.svg',
-        sampleHint: '보라색에 분홍 무늬, 가운데 M!',
-        ttsText: '마스터볼! 어떤 전설의 포켓몬이든 백 퍼센트 한 방에 잡는 보라색 마스터볼이에요!',
-        returnPokeName: null
-      },
-      {
-        id: 9009,
-        value: 'special_pokeball_premier',
-        name: '프리미어볼',
-        label: '⚪ 프리미어볼',
-        category: '기념품 하얀 볼',
-        outlineUrl: 'coloring_sheets/pokeball_premier.svg',
-        sampleUrl: 'coloring_sheets/pokeball_premier_color.svg',
-        sampleHint: '깨끗한 하얀색에 빨간색 띠!',
-        ttsText: '프리미어볼! 상점에서 볼 10개를 사면 덤으로 받는 하얀색과 빨간색 프리미어볼이에요!',
-        returnPokeName: null
-      },
-      {
-        id: 9010,
-        value: 'special_pokeball_all5',
-        name: '포켓볼 5종 모음',
-        label: '🎁 포켓볼 5종 모음판',
-        category: '포켓볼 총집합 도안',
-        outlineUrl: 'coloring_sheets/pokeball_all5.svg',
-        sampleUrl: 'coloring_sheets/pokeball_all5_color.svg',
-        sampleHint: '5가지 포켓볼을 색깔별로 칠해봐요!',
-        ttsText: '포켓볼 오종 모음판! 몬스터볼, 슈퍼볼, 하이퍼볼, 마스터볼, 프리미어볼을 모두 예쁘게 색칠해봐요!',
-        returnPokeName: null
-      }
-    ];
-
-    function getColoringItemByValue(val) {
-      const sp = SPECIAL_COLORING_SHEETS.find(s => s.value === val);
-      if (sp) return { isSpecial: true, ...sp };
-      const p = POKEMON_DATA.find(x => x.name === val);
-      if (p) {
-        const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png`;
-        return {
-          isSpecial: false,
-          id: p.id,
-          value: p.name,
-          name: p.name,
-          label: `${p.name} (${p.num})`,
-          category: p.category,
-          outlineUrl: imgUrl,
-          sampleUrl: imgUrl,
-          sampleHint: '이 색깔을 보고 칠해봐요!',
-          ttsText: `${p.name}! ${p.category}. 예쁜 색깔로 칠해보세요!`,
-          returnPokeName: p.name
-        };
-      }
-      return null;
-    }
-
-    function getColoringItemById(id) {
-      const numId = Number(id);
-      const sp = SPECIAL_COLORING_SHEETS.find(s => s.id === numId);
-      if (sp) return { isSpecial: true, ...sp };
-      const p = POKEMON_DATA.find(x => x.id === numId);
-      return p ? getColoringItemByValue(p.name) : null;
-    }
-
     let currentColoringPokeId = null;
     let coloringDirty = false;
     let coloringSaveTimer = null;
@@ -9063,11 +8844,11 @@
       const select = document.getElementById('coloring-poke-select');
       if (!select) return;
       Array.from(select.options).forEach((opt) => {
-        const item = getColoringItemByValue(opt.value);
-        if (!item) return;
-        opt.textContent = savedColoringPokeIds.has(item.id)
-          ? `🎨 ${item.label}`
-          : item.label;
+        const p = POKEMON_DATA.find(x => x.name === opt.value);
+        if (!p) return;
+        opt.textContent = savedColoringPokeIds.has(p.id)
+          ? `🎨 ${p.name} (${p.num})`
+          : `${p.name} (${p.num})`;
       });
     }
 
@@ -9079,8 +8860,8 @@
       if (!coloringCanvas || !currentColoringPokeId) return Promise.resolve(false);
       const targetTrainer = currentTrainer;
       const targetPokeId = currentColoringPokeId;
-      const item = getColoringItemById(targetPokeId);
-      const pokeName = item ? item.name : '';
+      const p = POKEMON_DATA.find(x => x.id === targetPokeId);
+      const pokeName = p ? p.name : '';
 
       let dataUrl = '';
       try {
@@ -9138,90 +8919,50 @@
     async function initColoringSelect() {
       const select = document.getElementById('coloring-poke-select');
       if (!select) return;
-      const initialVal = select.value;
-      savedColoringPokeIds = await ColoringArtDB.listPokeIds(currentTrainer);
-
-      const latestVal = select.value || initialVal;
+      const prevVal = select.value;
       select.innerHTML = '';
 
-      const specialGroup = document.createElement('optgroup');
-      specialGroup.label = '✨ 스페셜 색칠 도안';
-      SPECIAL_COLORING_SHEETS.forEach(s => {
-        const opt = document.createElement('option');
-        opt.value = s.value;
-        opt.textContent = savedColoringPokeIds.has(s.id) ? `🎨 ${s.label}` : s.label;
-        specialGroup.appendChild(opt);
-      });
-      select.appendChild(specialGroup);
+      savedColoringPokeIds = await ColoringArtDB.listPokeIds(currentTrainer);
 
-      const pokeGroup = document.createElement('optgroup');
-      pokeGroup.label = `📖 포켓몬 도감 (${POKEMON_DATA.length}종)`;
       POKEMON_DATA.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.name;
         opt.textContent = savedColoringPokeIds.has(p.id)
           ? `🎨 ${p.name} (${p.num})`
           : `${p.name} (${p.num})`;
-        pokeGroup.appendChild(opt);
+        select.appendChild(opt);
       });
-      select.appendChild(pokeGroup);
 
-      if (latestVal && getColoringItemByValue(latestVal)) {
-        select.value = latestVal;
-      } else {
-        select.value = POKEMON_DATA[0] ? POKEMON_DATA[0].name : SPECIAL_COLORING_SHEETS[0].value;
-      }
+      if (prevVal) select.value = prevVal;
       await changeColoringPokemon({ silent: true });
-    }
-
-    function selectSpecialColoring(value) {
-      playBeep('pop');
-      if (!coloringCanvas || !coloringCtx) initColoringCanvas();
-      const select = document.getElementById('coloring-poke-select');
-      if (select) {
-        select.value = value;
-        changeColoringPokemon({ silent: false });
-      }
-      setTimeout(resizeColoringCanvas, 40);
     }
 
     async function changeColoringPokemon(options = {}) {
       const select = document.getElementById('coloring-poke-select');
       if (!select) return;
-      const item = getColoringItemByValue(select.value);
-      if (!item) return;
+      const name = select.value;
+      const p = POKEMON_DATA.find(x => x.name === name);
+      if (!p) return;
 
       // 이전 포켓몬 그림에 미저장 변경분이 있으면 먼저 저장
-      if (coloringDirty && currentColoringPokeId && currentColoringPokeId !== item.id) {
+      if (coloringDirty && currentColoringPokeId && currentColoringPokeId !== p.id) {
         await saveCurrentColoringArtwork(true);
       }
 
-      currentColoringPokeId = item.id;
+      currentColoringPokeId = p.id;
       coloringDirty = false;
 
-      // 가이드 썸네일 & 배경 도안 이미지 업데이트
-      const sampleImg = document.getElementById('coloring-sample-img');
-      const outlineImg = document.getElementById('coloring-outline-img');
-      const sampleHint = document.getElementById('coloring-sample-hint');
-      if (sampleImg) sampleImg.src = item.sampleUrl;
-      if (outlineImg) {
-        outlineImg.src = item.outlineUrl;
-        outlineImg.classList.toggle('lineart-mode', Boolean(item.isSpecial));
-      }
-      if (sampleHint) {
-        sampleHint.textContent = item.sampleHint || '이 색깔을 보고 칠해봐요!';
-      }
+      const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.id}.png`;
 
-      // 스페셜 도안 퀵 버튼 활성 상태 동기화
-      document.querySelectorAll('.special-coloring-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-special') === item.value);
-      });
+      // 가이드 썸네일 & 배경 도안 이미지 업데이트
+      document.getElementById('coloring-sample-img').src = imgUrl;
+      document.getElementById('coloring-outline-img').src = imgUrl;
 
       // 저장소는 지우지 않고 화면만 깨끗이 비운 뒤 저장된 그림 복원
       if (coloringCtx && coloringCanvas) {
         coloringCtx.clearRect(0, 0, coloringCanvas.width, coloringCanvas.height);
       }
-      await loadColoringArtworkFor(item.id);
+      await loadColoringArtworkFor(p.id);
 
       if (!options || !options.silent) {
         speakColoringPokemon();
@@ -9495,9 +9236,7 @@
       data.stamps = (data.stamps || 0) + 1;
       saveTrainerData(currentTrainer, data);
 
-      const select = document.getElementById('coloring-poke-select');
-      const item = select ? getColoringItemByValue(select.value) : null;
-      const name = item ? item.name : '포켓몬';
+      const name = document.getElementById('coloring-poke-select').value;
       speakText(`와아! ${name}을 정말 알록달록 멋지게 색칠했네요! 최고예요!`);
 
       setTimeout(() => {
@@ -9506,18 +9245,17 @@
     }
 
     function speakColoringPokemon() {
-      const select = document.getElementById('coloring-poke-select');
-      const item = select ? getColoringItemByValue(select.value) : null;
-      if (!item) return;
-      speakText(item.ttsText || `${item.name}! 예쁜 색깔로 칠해보세요!`);
+      const name = document.getElementById('coloring-poke-select').value;
+      const p = POKEMON_DATA.find(x => x.name === name);
+      if (!p) return;
+      speakText(`${p.name}! ${p.category}. 예쁜 색깔로 칠해보세요!`);
     }
 
     // 색칠한 작품을 완성본 이미지 파일로 저장하기! (도안과 색칠 합성)
     function saveColoringPicture() {
       playBeep('correct');
       const select = document.getElementById('coloring-poke-select');
-      const item = select ? getColoringItemByValue(select.value) : null;
-      const name = item ? item.name : '포켓몬';
+      const name = select ? select.value : '포켓몬';
       const trainerName = currentTrainer === 'yeseo' ? '예서' : '서우';
 
       // 오프스크린 캔버스에서 배경 + 색칠 + 도안 합성
@@ -9546,7 +9284,7 @@
         const imgH = rect.height * scaleY;
 
         expCtx.save();
-        expCtx.globalAlpha = (item && item.isSpecial) ? 0.85 : 0.45;
+        expCtx.globalAlpha = 0.45;
         expCtx.drawImage(outlineImg, imgX, imgY, imgW, imgH);
         expCtx.restore();
       }
@@ -10515,12 +10253,8 @@
     function returnToPokedexFromColoring() {
       playBeep('pop');
       const select = document.getElementById('coloring-poke-select');
-      const item = select ? getColoringItemByValue(select.value) : null;
-      if (item && item.returnPokeName) {
-        returnToPokedexCard(item.returnPokeName);
-      } else {
-        switchTab('pokedex');
-      }
+      const currentName = select ? select.value : '';
+      returnToPokedexCard(currentName);
     }
 
     function returnToPokedexCard(pokeName) {
